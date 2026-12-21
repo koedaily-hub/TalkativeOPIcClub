@@ -1,9 +1,9 @@
 <!--
-ĐOẠN LỜI CHÀO CỐ ĐỊNH — skill sẽ chép NGUYÊN VĂN đoạn bên dưới vào đầu mỗi bản tin.
-Hãy sửa [Tên của bạn] và nội dung cho đúng giọng của bạn. Chỉ phần nằm giữa hai dòng --- được dùng.
+ĐOẠN LỜI CHÀO CỐ ĐỊNH — skill chép NGUYÊN VĂN phần giữa hai dòng --- vào đầu mỗi bản tin.
+Muốn đổi thì sửa ở đây, không sửa trong từng số.
 -->
 ---
-**Chào bạn, mình là [Tên của bạn] 👋**
+**Chào bạn, mình là Koe 👋**
 
-Mỗi tuần, mình gửi bạn một câu hỏi OPIc hay ra kèm bài mẫu, vài tin tức đáng chú ý và một mẹo luyện nói mình nhặt được, để bạn tiến gần hơn tới IH, AL. Đọc xong trong một ly cà phê ☕
+Mỗi tuần, mình chọn ra **1 câu hỏi OPIc hay gặp**, kèm bài mẫu, vài thông tin đáng chú ý và một mẹo luyện nói mình nhặt được từ cộng đồng, để bạn tiến gần hơn tới IH, AL. Email đủ ngắn để bạn đọc xong trong lúc uống một ly cà phê ☕
 ---

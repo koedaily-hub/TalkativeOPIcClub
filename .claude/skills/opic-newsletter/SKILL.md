@@ -31,7 +31,7 @@ Nếu có công cụ tìm kiếm web, có thể tự tìm thêm tin, nhưng ch�
 
 ## Cấu trúc bản tin (đúng thứ tự)
 
-Dùng khung trong `references/template.md`. Tóm tắt:
+Dùng khung chữ trong `references/template.md` và khung HTML trong `examples/issue-01.html`. Tóm tắt:
 
 1. **Lời chào** — chép **nguyên văn từng chữ** đoạn trong `references/intro.md`. Không sửa, không "cải thiện".
 2. **Tuần này có gì** — 1 đoạn ngắn (2–3 câu): điểm nổi bật nhất tuần, rồi nhắc tên các phần còn lại.
@@ -45,7 +45,11 @@ Dùng khung trong `references/template.md`. Tóm tắt:
 5. **Mẹo hay tuần này** — 1 mẹo cóp nhặt được, ghi người chia sẻ/nguồn, kèm **cách áp dụng ngay** cho người mới. Có thể thêm **3 cụm từ "ăn điểm"** (cụm tiếng Anh – nghĩa – 1 câu ví dụ).
 6. **Video mới trên kênh** (nếu có) — tiêu đề, 1 câu vì sao nên xem, link. Không có thì bỏ hẳn phần này.
 
-Kết thúc bằng lời chào ngắn + 1 lời kêu gọi nhẹ (vd: "Trả lời email này bằng 1 câu tiếng Anh về chủ đề tuần này, mình sẽ sửa giúp bạn").
+Sau 6 phần, theo bố cục bản tin tham khảo, thêm:
+
+7. **Thẻ CTA xanh**: mời tham gia buổi sinh hoạt CLB sáng thứ 7 (Zoom, 6h30–7h15) hoặc coaching 1-1. Chỉ dùng thông tin người dùng xác nhận; không tự ghi giá.
+8. **Gửi cho một người bạn**: 2 nút "Gửi qua email" và "Chia sẻ lên Facebook".
+9. **Kết**: lời kêu gọi reply (vd: "Trả lời email này bằng 1 câu tiếng Anh..."), ký tên **Koe**, kèm 1 dòng P.S.
 
 ## Giọng văn
 
@@ -71,6 +75,6 @@ Xem chi tiết ở `references/style-guide.md`. Điểm chính:
 3. **Nội dung bản tin** bằng Markdown theo `references/template.md`.
 4. Cuối cùng, ngoài bản tin, liệt kê ngắn cho người dùng: phần nào bị bỏ vì thiếu đầu vào, và tin nào cần họ tự kiểm tra lại.
 
-Nếu người dùng muốn bản HTML để dán vào công cụ gửi email, chuyển Markdown sang HTML đơn giản, inline CSS, rộng tối đa 600px, font hệ thống, dễ đọc trên điện thoại.
+5. **Bản HTML sẵn để gửi**: copy `examples/issue-01.html`, giữ nguyên toàn bộ style và màu thương hiệu (xem `references/brand.md`), chỉ thay chữ trong từng khối. Khối nào không có nội dung thì xoá cả khối. Lưu thành `newsletter/issue-XX.html` trong repo. Mỗi đoạn tô sáng tối đa 1 câu bằng nền `#C0DA9C`. Các chỗ `[LINK_...]` chưa có thì để nguyên và báo người dùng.
 
-Xem bản tin mẫu đầy đủ ở `examples/sample-issue.md`.
+Xem bản tin mẫu đầy đủ ở `examples/issue-01.html`.

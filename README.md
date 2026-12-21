@@ -15,8 +15,8 @@ Skill Claude để viết bản tin email OPIc hằng tuần cho người Việt
 
 ## Cài đặt lần đầu (5 phút)
 
-1. Sửa `.claude/skills/opic-newsletter/references/intro.md` — điền tên và lời chào của bạn.
-2. Sửa `.claude/skills/opic-newsletter/references/sources.md` — điền group, blog, kênh YouTube bạn theo dõi.
+1. Kiểm tra lời chào trong `.claude/skills/opic-newsletter/references/intro.md`.
+2. Điền các link còn trống trong `references/sources.md` (YouTube, Facebook của bạn, đơn vị thi tại VN) và các chỗ `[LINK_...]` trong file HTML mẫu.
 
 ## Mỗi tuần
 
@@ -26,4 +26,6 @@ Mở Claude Code trong thư mục này và nhắn, ví dụ:
 
 Claude sẽ trả về tiêu đề email, preview text, nội dung bản tin và danh sách những gì cần bạn kiểm tra lại.
 
-Xem bản mẫu: `.claude/skills/opic-newsletter/examples/sample-issue.md`
+Xem bản mẫu (HTML, mở bằng trình duyệt): `.claude/skills/opic-newsletter/examples/issue-01.html`
+
+Nguồn tin đã nghiên cứu: `.claude/skills/opic-newsletter/references/sources.md` · Nhận diện thương hiệu: `references/brand.md`
