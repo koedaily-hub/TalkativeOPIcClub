@@ -36,15 +36,15 @@ const CONTRA = /\b(i )?(don t|do not|didn t|doesn t) (really )?care\b|\bhate (yo
 function hasIdea(T, k) { const s = ' ' + T.join(' ') + ' '; return (k || []).some(w => s.includes(' ' + norm(w) + ' ')); }
 
 // kq: hit | near | only | off | unclear | copy
-export function judge(text, { cards, k = [], own = false, samples = [] }) {
+export function judge(text, { cards, k = [], own = false, samples = [], bad = null, need = null }) {
   const T = toks(text), content = T.filter(w => !FILL.has(w)), s = T.join(' ');
   if (!content.length) return { r: 'silent' };
-  const contra = CONTRA.test(s);
+  const contra = !own && (CONTRA.test(s) || !!bad?.test(s));
   const order = [...cards, ...Object.keys(PHRASES).filter(p => !cards.includes(p))];
   let m = null, id = null;
   for (const p of order) { const f = findPhrase(text, p); if (f) { m = f; id = p; break; } }
   if (m) {
-    if (contra || (PHRASES[id].neg && negated(m))) return { r: 'off', why: 'contra', p: id };
+    if (contra || (!own && PHRASES[id].neg && negated(m))) return { r: 'off', why: 'contra', p: id };
     const extra = m.T.filter((_, i) => i < m.at || i >= m.at + m.len).filter(w => !FILL.has(w));
     if (own) {
       const me = new Set(content);
@@ -52,6 +52,7 @@ export function judge(text, { cards, k = [], own = false, samples = [] }) {
       if (same) return { r: 'copy', p: id };
       return extra.length >= 3 ? { r: 'hit', p: id, tip: tip(s) } : { r: 'only', p: id };
     }
+    if (need && !need.test(extra.join(' '))) return { r: 'near', p: id };
     if (extra.length >= 3 || (extra.length && hasIdea(extra, k))) return { r: 'hit', p: id, tip: tip(s) };
     return { r: 'only', p: id, tip: tip(s) };
   }
@@ -71,3 +72,6 @@ export function best(alts, ctx) {
     else if (b.why !== 'contra' && RANK[j.r] > RANK[b.r]) b = j; });
   return b || { r: 'silent', text: '' };
 }
+
+// Lời đáp khớp với điều vừa nói: ưu tiên nội dung thật sự được nhắc tới, sau đó mới tới thái độ
+export function reply(T, text, att) { const s = norm(text || ''); if (s) for (const [re, x, a] of T.on || []) if ((!a || a === att) && re.test(s)) return x; return T.hit ? (T.hit[att] || Object.values(T.hit)[0]) : T.r; }

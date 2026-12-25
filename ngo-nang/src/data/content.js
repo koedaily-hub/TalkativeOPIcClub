@@ -328,3 +328,77 @@ export const TIPS = [
   [/\bi forget your birthday\b/, 'Chuyện đã qua: I <b>forgot</b> your birthday.'],
   [/\bmore better\b/, 'Chỉ cần <b>better</b>, bỏ "more".'],
 ];
+
+/* ---------- Phản ứng theo đúng điều người chơi nói ----------
+   bad = câu trái ý ở lượt này, no = lời đáp khi trái ý, need = phải có ý này mới trúng,
+   on = [từ khoá, lời đáp, thái độ?] chỉ dùng khi người chơi thật sự nhắc tới, hit = lời đáp chung cho mọi nội dung */
+const R = {
+  mit: [
+    { bad: /not sorry|not my (fault|problem)|your birthday is (boring|not important)/, no: l("You're NOT sorry? Wow. Louder rain, please!",'KHÔNG xin lỗi á? Chà. Mưa to lên nào!','angry') },
+    { bad: /(don t|not|didn t) feel (bad|sorry|guilty)|feel (great|good|fine|happy)|not sorry|not my fault/, no: l("You don't feel bad at all? My cloud heard that.",'Cậu không thấy áy náy chút nào? Đám mây của tôi nghe thấy đấy.','angry') },
+    { bad: /(don t|not|won t|never) (want to |going to |gonna |like to )?(pay|buy|treat|make|invite)|pay (it |for it )?(by )?yourself|you (should |must |can )?pay\b/, no: l("You don't want to? I just got colder!",'Cậu không muốn á? Tôi vừa lạnh thêm đấy!','angry'),
+      on: [[/dinner|eat|food|lunch|restaurant|noodle|pho\b/, l('Food? Hmm. My stomach is listening.','Đồ ăn hả? Hừm. Bụng tôi đang nghe đây.','hold'),'plead']], hit: { plead: l("Hmm. Keep talking. I'm listening.",'Hừm. Nói tiếp đi. Tôi đang nghe.','hold') } },
+    { s: l('Hmm. And will there be dessert?','Hừm. Thế có tráng miệng không?','hold'), bad: /no dessert|(don t|won t|not) (buy|pay|like|want|eat|have)|too (fat|expensive)|only dinner/, no: l('No dessert? Then no forgiveness. Simple.','Không tráng miệng? Vậy không tha thứ. Đơn giản.','angry') },
+    { bad: /(will|might|may|maybe i) (probably |maybe )?forget|forget again|(can t|cannot|not) (promise|remember|sure)/, no: l("At least you're honest. And still in trouble!",'Ít ra cậu thật thà. Và vẫn chưa thoát tội đâu!','angry'),
+      on: [[/alarm/, l('An alarm? The whole lane will know my birthday!','Báo thức á? Cả ngõ sẽ biết sinh nhật tôi mất!','laugh')]], hit: { joke: l("Ha! I'm writing that down, you know.",'Ha! Tôi ghi lại câu đó đấy nhé.','laugh') } },
+    { bad: /(won t|never|not going to|don t want to|don t need to) (buy|give|get)|no present for you|don t deserve/, no: l('No present, ever? The cloud is taking notes.','Không bao giờ có quà? Đám mây đang ghi sổ đấy.','angry'), near: l("Hmm! So what's the story with the present?",'Hừm! Vậy chuyện món quà là thế nào?','doubt'),
+      on: [[/weekend|saturday|sunday/, l('This weekend? My calendar is suddenly open.','Cuối tuần này hả? Lịch tôi bỗng dưng trống.','smile')], [/^(?!.*(haven t|didn t|not|never|don t)).*\b(bought|i have|got you|here is|at my home|at home)\b/, l("Really? What is it? No, don't tell me!",'Thật á? Quà gì đấy? Thôi, đừng nói!','surprise')]],
+      hit: { plead: l('Okay, okay. I can wait a little.','Rồi, rồi. Tôi đợi thêm chút cũng được.','smile') } },
+    { bad: /(can t|can not|cannot|won t|will not|don t|not) (come|be there|be here|go|make it$|join|promise|want)|\b(i am|i m) (very |so |really )?busy|not free|another day/, no: l('Busy? On Saturday? But everyone will be here...','Bận á? Thứ Bảy? Nhưng mọi người đều ở đây mà…','sad') },
+  ],
+  teo: [
+    { bad: /you (are|re|look) (so |very |really )?(happy|great|good|fine|lucky)|no problem|good ?bye|(please|you should|you can|just) (leave|move out|go|move)/, no: l('Excuse me? Look at my eyes. Look closer.','Gì cơ? Nhìn mắt tôi này. Nhìn kỹ vào.','angry') },
+    { need: /\bme\b|\bi (was|sang|sing|did|am|love)\b|my (song|voice|karaoke|fault|bad|singing)|that singer/, bad: /(not|wasn t|isn t) me|(my|the|a) neighbor|(somebody|someone) else|(i )?don t know|didn t sing|not the one/, no: l('Not you? I heard your voice. Through TWO walls.','Không phải cậu? Tôi nghe giọng cậu mà. Xuyên HAI bức tường.','angry') },
+    { bad: /(not|wasn t) me\b|my neighbor|(somebody|someone) else|no reason|don t know|want you to (leave|go)/, no: l('Really? Even the dog knows it was you!','Thật không? Đến con chó cũng biết là cậu!','doubt'),
+      on: [[/relax/, l('Relax? You relaxed, and I aged ten years!','Thư giãn? Cậu thư giãn, còn tôi già đi mười tuổi!','hold'),'joke'], [/\b(work|job|boss|office)\b/, l('Oh. Work. Yes, I know that feeling.','À. Công việc. Ừ, tôi hiểu cảm giác đó.','sad'),'sincere']],
+      hit: { sincere: l('Oh. I see. Thank you for telling me.','À. Tôi hiểu rồi. Cảm ơn vì đã kể tôi nghe.','sad'), joke: l('Ha! And I aged ten years in three nights!','Ha! Còn tôi thì già đi mười tuổi trong ba đêm!','hold') } },
+    { att: ['sincere','bold','plead'], bad: /not my problem|(you should |just )?(wake up|get up|sleep) (earlier|more|early)|boss is right|(buy|get) your own|don t care/, no: l('Not your problem? My pillow disagrees.','Không phải chuyện của cậu? Cái gối của tôi không nghĩ vậy.','angry'),
+      on: [[/coffee/, l('Coffee? Now you are speaking my language.','Cà phê hả? Giờ thì nói đúng ý tôi rồi.','smile')], [/breakfast|bread|banh mi|noodle|food/, l('Food? Okay, now I am awake.','Đồ ăn á? Rồi, giờ thì tôi tỉnh.','smile')]], hit: { bold: l("Hmm. That's a good start. Go on.",'Hừm. Khởi đầu tốt đấy. Nói tiếp đi.','smile') } },
+    { s: l("That's nice of you. But sleep is better.",'Cậu tử tế đấy. Nhưng ngủ thì tốt hơn.','doubt'), bad: /louder|all (night|day)|until (midnight|morning)|(won t|can t|not|never|don t want to) stop|keep singing|sing more|more songs|buy earplugs/, no: l("That's not a deal. My suitcase is half full!",'Thế đâu phải thoả thuận. Va li tôi đầy một nửa rồi!','angry'),
+      on: [[/\b(nine|9)\b/, l('Nine. A real number. I like real numbers.','Chín giờ. Con số cụ thể. Tôi thích con số cụ thể.','smile')], [/\b(six|seven|eight|ten|6|7|8|10|half|clock)\b/, l('A real time! I like real times.','Có giờ cụ thể! Tôi thích giờ cụ thể.','smile')]], hit: { bold: l('Okay. Now we are getting somewhere.','Được. Giờ mới ra chuyện này.','smile') } },
+    { k: ['stop','nine','ten','eight','clock','only','before','until','rule','okay','ok','weekend','no','yes','same','quietly','invite','join','9','10','8'], bad: /louder|all (night|day)|until (midnight|morning)|(won t|can t|not|never) stop|sing more/, no: l("That's not a deal. That's a threat!",'Đó không phải thoả thuận. Đó là đe doạ!','surprise'),
+      on: [[/one song|1 song/, l('One song. And I choose it. Deal?','Một bài. Tôi chọn bài. Chốt không?','laugh')], [/family|parents|mother|mom|kids|children|cousin/, l('Family? Then I will bring earplugs. And beer.','Gia đình à? Vậy tôi mang nút tai. Và bia.','smile')], [/\b(nine|9|ten|10|eight|8|clock)\b/, l('Same clock on Sundays? I can live with that.','Chủ Nhật cũng giờ đó? Thế thì sống được.','smile')]],
+      hit: { joke: l('Ha! Fine. But I choose the songs. Deal?','Ha! Được. Nhưng tôi chọn bài. Chốt không?','laugh'), sincere: l("Sounds fair. I'll bring earplugs. And beer.",'Nghe công bằng. Tôi mang nút tai. Và bia.','smile') } },
+    { bad: /get out|go away|(?<!don t )(?<!not )(?<!never )\b(leave|move out)\b|(don t|not|can t) stay|good ?bye|bye/, no: l('Wait. Do you want me to stay or to go?','Khoan. Cậu muốn tôi ở lại hay đi?','sad') },
+  ],
+  na: [
+    { bad: /not sorry|don t (want|like) to (call|talk)|didn t want to|(you are|it is|it was) boring/, no: l('Hmph. The bread is nicer than you today.','Hừ. Hôm nay bánh mì còn dễ thương hơn cháu.','angry') },
+    { bad: /(?<!not )\b(bad|terrible|awful|disgusting|horrible)\b|not (so |very |really )?(good|delicious|nice|tasty|special)|too (sweet|dry|salty|hard)|don t like|no wonder (the shop|nobody|no one|you have no)/, no: l('Ouch! Forty years of baking, and this!','Ối! Bốn mươi năm làm bánh, mà thế này!','sad'), hit: { joke: l('Flattery! Dear, you have cream on your nose.','Nịnh ghê! Cháu ơi, mũi cháu dính kem kìa.','hold') } },
+    { bad: /(should|just|must|have to) close|give up|no hope|nobody (like|likes|want|wants)|cakes are (bad|not)|it s over|too late/, no: l('Give up? Is that what the young say now?','Bỏ cuộc? Giới trẻ giờ nói thế à?','sad'), hit: { bold: l('Hmm. I did put up a sign. In 1998.','Hừm. Bác có treo biển rồi mà. Hồi 1998.','hold') } },
+    { bad: /can t help|not my problem|don t pay|run away|just (close|leave|move)|give up|it is too late/, no: l("Oh. So that's it, then?",'Ồ. Vậy là hết cách rồi à?','sad'),
+      on: [[/landlord|owner|talk|ask him|call him/, l('He does love my almond cookies. Hmm.','Ông ấy mê bánh hạnh nhân của bác thật. Hừm.','doubt'),'sincere'], [/landlord|owner|talk|ask him|call him/, l("You're right. I've scared bigger men with a rolling pin.",'Đúng đấy. Cây cán bột này doạ được khối ông to hơn.','laugh'),'bold']],
+      hit: { sincere: l("You really mean that, don't you, dear?",'Cháu nói thật lòng, đúng không?','touched'), bold: l("Such a brave face. It's catching, dear.",'Mặt can đảm ghê. Lây sang bác rồi đấy.','smile') } },
+    { bad: /close (the|this|your) shop|give up|no idea|don t know|stop (selling|baking)|nobody will/, no: l("That's not an idea, dear. That's a nap.",'Đó đâu phải ý tưởng, cháu. Đó là đi ngủ.','doubt'),
+      on: [[/online|internet|facebook|video|\bapp\b|website|tiktok/, l('Online? Like the cat videos?','Trên mạng? Như mấy cái video mèo á?','surprise')], [/phone|order/, l('My phone has buttons, dear. Real ones.','Điện thoại bác có nút bấm cơ, cháu. Nút thật.','laugh')]], hit: { bold: l("Ooh, that's new. Keep going, dear.",'Ồ, mới lạ đấy. Nói tiếp đi cháu.','smile'), joke: l('You are full of ideas. And crumbs.','Cháu đầy ý tưởng. Và đầy vụn bánh.','laugh') } },
+    { s: l("But I'm so old! I can't even send an emoji!",'Nhưng bác già rồi! Bác còn chẳng biết gửi mặt cười!','angry'), bad: /too old|(can t|cannot|don t|not) (learn|try|do it)|give up|impossible|too (difficult|hard)/, no: l('Too old? I can still out-bake you, child!','Già quá á? Bác vẫn nướng bánh giỏi hơn cháu nhé!','angry') },
+    { bad: /you (are|re|will be) silly|(nobody|no one) will|give up|close (the|your)|don t try|(won t|not) (order|buy)/, no: l("Hmm. That's what my pillow says, too.",'Hừm. Cái gối của bác cũng nói thế.','sad') },
+  ],
+  well: [
+    { bad: /go home|cancel|hate|stop the dinner|no dinner/, no: l('Go home? But the noodles just arrived!','Về á? Nhưng bún vừa mới ra mà!','surprise'), on: [[/dish|wash|clean/, l('Ha! No washing up! Best dinner ever!','Ha! Khỏi rửa bát! Bữa tối tuyệt nhất!','laugh')], [/roof|move|inside|umbrella/, l('Good idea! Everybody, grab a stool!','Ý hay! Mọi người ơi, bê ghế!','smile')]], hit: { joke: l('Ha! Okay, best dinner ever!','Ha! Rồi, bữa tối tuyệt nhất!','laugh'), bold: l('I love your spirit! Everybody, sing!','Tôi thích tinh thần đó! Mọi người, hát lên!','laugh') } },
+    { bad: /don t (eat|try|taste)|(it is|it s) (bad|terrible|poison)|disgusting|throw/, no: l('Then why is Grandma eating it so happily?','Thế sao bà ăn ngon lành thế kia?','doubt'), on: [[/scared|afraid|first time/, l('You too? Then I will be brave. Mmm!','Cậu cũng thế à? Vậy tôi sẽ can đảm. Ưm!','smile'),'sincere']], hit: { sincere: l('Okay. For you, I will be brave. Mmm!','Được. Vì cậu, tôi sẽ can đảm. Ưm!','smile') } },
+    { bad: /last (time|dinner)|never again|good ?bye|don t want|(won t|can t|not) (come|meet)|too busy/, no: l('Never again? But who will eat my cake?','Không gặp nữa á? Thế ai ăn bánh của bác?','sad'), on: [[/every|week|saturday/, l('Every week? Then I need a bigger oven!','Tuần nào cũng gặp? Vậy bác cần cái lò to hơn!','touched'),'sincere']], hit: { sincere: l('Oh, you dear things. I need a bigger oven!','Ôi, mấy đứa thương quá. Bác cần cái lò to hơn!','touched') } },
+    { bad: /(not|wasn t) (grandma|her|she)/, no: l('Not her? Then why is she hiding a pen?','Không phải bà? Thế sao bà giấu cây bút kia?','doubt'), on: [[/secret/, l('All our secrets? Even the karaoke? Grandma!','Hết bí mật? Cả vụ karaoke? Bà ơi!','laugh')]], hit: { bold: l('You knew? Even about the karaoke? Grandma!','Bà biết hết? Cả vụ karaoke? Bà ơi!','laugh') } },
+  ],
+};
+const O = {
+  mit: [ { on: [[/\bnever\b(?!.*forgot)|haven t|\bno\b/, l('Never? I need your brain, please.','Chưa bao giờ? Cho tôi mượn bộ não đi.','surprise')]] },
+         { r: l("Noted. I won't tell Grandma. Maybe.",'Ghi nhận. Tôi không mách bà đâu. Chắc vậy.','laugh'), on: [[/everything|anything|(don t|not) hate/, l('You eat everything? Grandma will love you.','Cậu ăn được hết á? Bà sẽ quý cậu lắm.','laugh')]] },
+         { on: [[/no one|nobody|can t|cannot|lazy|don t/, l('Oh, come on. You came back for me, right?','Thôi nào. Cậu đã quay lại vì tôi mà, đúng không?','touched')]] } ],
+  teo: [ { on: [[/not tired|nothing/, l('Nothing? Teach me your secret!','Không có gì á? Dạy tôi bí quyết đi!','surprise')]] },
+         { r: l('Ha, people! Thank you for telling me.','Ha, con người! Cảm ơn vì đã kể tôi nghe.','laugh') },
+         { on: [[/\b(sing|singing|karaoke)\b/, l('Karaoke? Before nine, my friend. Before nine!','Karaoke? Trước chín giờ nhé bạn. Trước chín giờ!','laugh')]] } ],
+  na: [ {}, {}, {} ], well: [],
+};
+for (const A of ACTS) { A.turns.forEach((T, i) => { const { hit, k, ...x } = R[A.id][i] || {}; Object.assign(T, x); if (hit) Object.assign(T.hit, hit); if (k) T.k = [...new Set([...T.k, ...k])]; }); A.own.forEach((o, i) => Object.assign(o, O[A.id][i])); }
+
+TIPS.push(
+  [/\b(my|your|his|her|our) (wife|husband|friend|mother|father|mom|dad|son|daughter|boss|brother|sister|neighbor|uncle|aunt) (birthday|name|house|car|job|phone|wedding|party|room|dog|cat|shop)\b/, 'Của ai thì thêm <b>\'s</b>: my wife<b>\'s</b> birthday.'],
+  [/\byesterday i (go|forget|buy|eat|meet|see|come|have|am|sleep|work|call|make)\b|\bi (go|forget|buy|eat|meet|see|come|sleep|call|make) (\w+ ){0,4}(yesterday|last (week|night|month|year))\b/, 'Chuyện đã qua thì đổi động từ: yesterday I <b>went</b>, I <b>forgot</b>.'],
+  [/\bi am (work|live|go|like|love|need|have|hate|eat|sleep|forgot)\b/, 'Bỏ "am" trước động từ: I <b>work</b>, I <b>like</b>.'],
+  [/\b(very|so) (like|love|want|hate)\b/, 'Trước động từ dùng <b>really</b>: I <b>really</b> like it.'],
+  [/\bcan to\b/, 'Sau can không có "to": I can <b>help</b>.'],
+  [/\bi have \w+ years old\b/, 'Nói tuổi dùng "am": I <b>am</b> thirty years old.'],
+  [/\b(he|she|it) don t\b/, 'Với he, she, it: <b>doesn\'t</b>.'],
+  [/\bmany (friend|cake|thing|time|problem|customer|song|neighbor|day)\b/, 'Sau many thêm <b>s</b>: many friend<b>s</b>.'],
+  [/(^|\b(and|because|but) )(he|she|my (wife|husband|boss|mother|father)) (like|want|need|love|hate|go|work|call|say|have)\b/, 'Với he, she thì thêm <b>s</b>: she like<b>s</b>, he ha<b>s</b>.'],
+);

@@ -1,5 +1,5 @@
 // Tiến độ chỉ lưu trên máy người chơi
-const K = 'ngo-nang-1', blank = () => ({ v:1, act:0, step:0, unlocked:0, seen:{}, cards:{}, own:[], sr:0, self:0, hintNew:[0,0], hintOld:[0,0], music:true, vi:false, reduce:matchMedia('(prefers-reduced-motion: reduce)').matches, mic:false, quality:-1 });
+const K = 'ngo-nang-1', blank = () => ({ v:1, act:0, step:0, unlocked:0, seen:{}, cards:{}, own:[], said:[], sr:0, self:0, hintNew:[0,0], hintOld:[0,0], music:true, vi:false, reduce:matchMedia('(prefers-reduced-motion: reduce)').matches, mic:false, quality:-1 });
 export const S = Object.assign(blank(), (() => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch { return {}; } })());
 export const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch {} };
 export const wipe = () => { const { music, vi, reduce, quality, mic } = S; for (const k in S) delete S[k]; Object.assign(S, blank(), { music, vi, reduce, quality, mic }); save(); };

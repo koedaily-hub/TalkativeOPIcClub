@@ -44,7 +44,7 @@ export class Face {
     const open = c.eo*this.blink;
     for (const s of [-1,1]) {
       const X = cx+s*ex, h = eh*Math.max(.001,open);
-      if (open < .16) { x.strokeStyle = ink; x.lineWidth = S*.016; x.beginPath(); const happy = c.mc > .3; if (happy) { x.moveTo(X-ew,ey+S*.02); x.quadraticCurveTo(X,ey-S*.055,X+ew,ey+S*.02); } else { x.moveTo(X-ew,ey+S*.01); x.quadraticCurveTo(X,ey+S*.032,X+ew,ey+S*.01); } x.stroke(); }
+      if (open < .16 || (this.to.eo < .1 && c.eo < .72)) { x.strokeStyle = ink; x.lineWidth = S*.016; x.beginPath(); const happy = c.mc > .3; if (happy) { x.moveTo(X-ew,ey+S*.02); x.quadraticCurveTo(X,ey-S*.055,X+ew,ey+S*.02); } else { x.moveTo(X-ew,ey+S*.01); x.quadraticCurveTo(X,ey+S*.032,X+ew,ey+S*.01); } x.stroke(); }
       else { x.save(); x.beginPath(); x.ellipse(X,ey,ew,h,0,0,7); x.fillStyle = '#fffaf0'; x.fill(); x.clip();
         const ix = X+c.px*ew*.42, iy = ey+c.py*h*.35, r = ew*.8*(c.ps||1); x.fillStyle = o.iris; x.beginPath(); x.ellipse(ix,iy,r,r*1.16,0,0,7); x.fill(); x.fillStyle = 'rgba(0,0,0,.28)'; x.beginPath(); x.ellipse(ix,iy-r*.3,r,r*.95,0,0,7); x.fill(); x.fillStyle = '#1b1014'; x.beginPath(); x.ellipse(ix,iy,r*.5,r*.62,0,0,7); x.fill();
         x.fillStyle = '#fff'; x.beginPath(); x.arc(ix-r*.32,iy-r*.45,r*.3,0,7); x.fill(); x.beginPath(); x.arc(ix+r*.36,iy+r*.42,r*(.13+.1*c.te),0,7); x.fill();
