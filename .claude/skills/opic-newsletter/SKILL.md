@@ -1,80 +1,61 @@
 ---
 name: opic-newsletter
-description: Viết bản tin email hằng tuần "Talkative OPIc Club" bằng tiếng Việt cho người Việt đang luyện thi OPIc (tiếng Anh) để xin việc hoặc thăng chức ở công ty Hàn Quốc. Dùng skill này khi người dùng muốn viết, soạn, lên bản nháp hoặc chỉnh sửa newsletter/bản tin/email tuần về OPIc, kể cả khi họ chỉ nói "viết bản tin tuần này", "làm newsletter OPIc", "soạn số mới" hay đưa vài ghi chú/mẹo/link video và bảo biến thành bản tin.
+description: Viết bản tin email hằng tuần của Koe (Talkative OPIc Club / Koe Daily) bằng tiếng Việt cho người muốn nói tiếng Anh trôi chảy, có cảm xúc và tự tin hơn, gồm cả người luyện thi OPIc. Mỗi số có 4 phần: thông tin chính thức từ ACTFL, review đề thi thực tế ở Hàn Quốc, tips luyện thi, và bài luyện cụm từ dẫn tới app Emoshadowing. Dùng skill này khi người dùng muốn viết, soạn, lên bản nháp hoặc chỉnh newsletter/bản tin/email tuần, kể cả khi họ chỉ nói "viết bản tin tuần này", "soạn số mới" hay đưa vài ghi chú, link review, tip hoặc cụm từ và bảo biến thành bản tin.
 ---
 
-# Bản tin tuần Talkative OPIc Club
+# Bản tin tuần của Koe
 
-Skill này viết một số bản tin email hằng tuần về OPIc. Cấu trúc 6 phần cố định, giọng văn thân thiện, đọc xong trong một ly cà phê.
+## Mục đích (đọc trước khi viết)
 
-## Người đọc
+Bản tin phục vụ 2 mục tiêu của Koe:
+1. **Xây thương hiệu cá nhân**: người đọc tin Koe vì thông tin chính xác, review mới và kinh nghiệm thật của một AL Speaker.
+2. **Thu nhập xứng đáng**: dẫn người đọc tới **Emoshadowing** (https://emoshadowing.koedaily.com) để luyện cụm từ miễn phí, góp ý cho app, và sau này đăng ký gói tháng.
 
-Người Việt đi làm, sinh viên năm cuối, nhân viên/ứng viên các công ty Hàn (Samsung, LG, Hyundai, Lotte, CJ, Shinhan...) cần OPIc để xin việc, lên chức hoặc đi công tác. Đa số:
+**Người đọc:** người Việt muốn **nói tiếng Anh trôi chảy, có cảm xúc, tự tin hơn**, trong đó có người luyện thi OPIc. Thi xong họ vẫn ở lại, vì các mẫu câu dùng được trong công việc và thuyết trình. Họ bận và đọc trên điện thoại.
 
-- Trình độ tiếng Anh khoảng sơ trung cấp, mục tiêu thường là **IM2 → IH → AL**.
-- Bận, đọc trên **điện thoại**, lúc uống cà phê sáng hoặc giờ nghỉ trưa.
-- Sợ nói, hay "đứng hình", học thuộc bài mẫu nhưng nói ra bị máy móc.
+**Thời gian của Koe: khoảng 1 giờ mỗi tuần.** Claude tìm nguồn, dịch và viết nháp. Koe chỉ kiểm tra, thêm tip cá nhân và chọn cụm từ. Viết nháp sao cho Koe sửa ít nhất có thể.
 
-Vì vậy: tôn trọng thời gian của họ. Không dài dòng, súc tích, chỉ viết đúng những điểm giúp họ **nói tốt hơn trong bài thi tuần này**.
+## Đầu vào cần có
 
-## Trước khi viết: thu thập đầu vào
+Hỏi người dùng (hoặc lấy từ tin nhắn). Thiếu thì làm như cột bên phải, **không bịa**:
 
-Hỏi (hoặc lấy từ tin nhắn của người dùng) những thứ sau. Thứ gì không có thì bỏ qua phần tương ứng, **không tự bịa**:
-
-1. **Số bản tin / ngày gửi** (vd: Số 12 – 22/12/2026).
-2. **Chủ đề luyện nói tuần này** — nếu người dùng không chọn, đề xuất 1 chủ đề hay ra (xem `references/opic-topics.md`) và nói rõ là mình đề xuất.
-3. **Tin tức OPIc** người dùng gom được (link, ảnh chụp, ghi chú).
-4. **Mẹo/chia sẻ hay** người dùng cóp nhặt trên mạng (Facebook group, Naver blog, YouTube, Reddit, TikTok...), kèm tên người chia sẻ nếu có.
-5. **Video mới trên kênh** trong tuần (tiêu đề + link), nếu có.
-
-Nếu có công cụ tìm kiếm web, có thể tự tìm thêm tin, nhưng chỉ dùng nguồn trong `references/sources.md` và ghi rõ nguồn + ngày cho từng tin.
+| Đầu vào | Thiếu thì |
+|---|---|
+| Số bản tin, ngày gửi | Hỏi |
+| Cụm từ tuần này **đã có trong Emoshadowing** (và link tới bài đó nếu có) | Hỏi. Không tự chọn cụm từ rồi nói là có trong app |
+| Tip cá nhân của Koe (vài dòng, hoặc ghi âm đã chép ra chữ) | Viết nháp từ triết lý của Koe (kể chuyện của chính mình, script cá nhân hóa, lặp lại có cảm xúc) và đánh dấu "NHÁP – Koe sửa" |
+| Link review đề, tip từ giáo viên Koe đã gom | Tự tìm trong `references/sources.md` nếu có công cụ tìm kiếm |
+| Video mới trên kênh | Bỏ phần video |
 
 ## Cấu trúc bản tin (đúng thứ tự)
 
-Dùng khung chữ trong `references/template.md` và khung HTML trong `examples/issue-01.html`. Tóm tắt:
-
-1. **Lời chào** — chép **nguyên văn từng chữ** đoạn trong `references/intro.md`. Không sửa, không "cải thiện".
-2. **Tuần này có gì** — 1 đoạn ngắn (2–3 câu): điểm nổi bật nhất tuần, rồi nhắc tên các phần còn lại.
-3. **Luyện nói tuần này** — *phần chính*, chỉ 1 câu hỏi OPIc:
-   - Câu hỏi bằng tiếng Anh, đúng kiểu OPIc (mô tả / thói quen / kinh nghiệm quá khứ / so sánh / roleplay).
-   - **Dàn ý 3 bước** bằng tiếng Việt (vd: Mở – Chi tiết – Cảm xúc/Kết).
-   - **Bài mẫu mức IH** (khoảng 120–160 từ, tự nhiên, có filler như "Well, let me think...", có cảm xúc, không quá "văn viết").
-   - **Nâng lên AL**: 2–3 điểm cụ thể (thêm câu chuyện quá khứ, so sánh trước/nay, đa dạng thì...).
-   - Ô **"Áp dụng cho bạn"**: 1–2 câu chỉ cách biến bài mẫu thành câu chuyện của chính người đọc, để không bị chấm là học thuộc.
-4. **Tin nhanh OPIc** — tối đa **4 tin**, mỗi tin 1–2 câu, có nguồn. Không có tin đã kiểm chứng thì ghi một câu "Tuần này không có thay đổi đáng chú ý" hoặc bỏ phần này.
-5. **Mẹo hay tuần này** — 1 mẹo cóp nhặt được, ghi người chia sẻ/nguồn, kèm **cách áp dụng ngay** cho người mới. Có thể thêm **3 cụm từ "ăn điểm"** (cụm tiếng Anh – nghĩa – 1 câu ví dụ).
-6. **Video mới trên kênh** (nếu có) — tiêu đề, 1 câu vì sao nên xem, link. Không có thì bỏ hẳn phần này.
-
-Sau 6 phần, theo bố cục bản tin tham khảo, thêm:
-
-7. **Thẻ CTA xanh**: mời tham gia buổi sinh hoạt CLB sáng thứ 7 (Zoom, 6h30–7h15) hoặc coaching 1-1. Chỉ dùng thông tin người dùng xác nhận; không tự ghi giá.
-8. **Gửi cho một người bạn**: 2 nút "Gửi qua email" và "Chia sẻ lên Facebook".
-9. **Kết**: lời kêu gọi reply (vd: "Trả lời email này bằng 1 câu tiếng Anh..."), ký tên **Koe**, kèm 1 dòng P.S.
+0. **Lời chào**: chép nguyên văn `references/intro.md`.
+0. **Tuần này có gì**: 2–3 câu, kèm ô liệt kê 4 phần.
+1. **📘 Hiểu đúng OPIc (thông tin chính thức từ ACTFL)**: mỗi số **1 ý** lấy từ tài liệu ACTFL, như tiêu chí từng mức, cấu trúc bài thi, mẹo chính thức, bài thi demo. Giải thích bằng tiếng Việt dễ hiểu, kèm 1 câu "điều này nghĩa là gì khi bạn luyện nói". Phải có link nguồn ACTFL. Gặp tin mới từ opic.or.kr (quy định, lệ phí) thì đưa lên đây, kèm câu nhắc người đọc tự kiểm tra lại.
+2. **🇰🇷 Review đề thi thực tế ở Hàn**: tổng hợp **2–4 điểm** từ review mới nhất của người vừa thi (DC Inside 오픽 갤러리, Naver Blog/Cafe, Linkareer): gặp đề gì, roleplay nào, xu hướng câu hỏi bất ngờ (돌발). Mỗi điểm ghi nguồn và ngày, viết dạng "theo review của thí sinh…". Ưu tiên review trong 2 tuần gần nhất. Không có review mới thì nói thẳng và dùng tổng hợp xu hướng, ghi rõ không phải review tuần này.
+3. **💡 Tips luyện thi**: 1 tip của **Koe** (kinh nghiệm cá nhân, ưu tiên), cộng tối đa 1 tip từ giáo viên OPIc trên YouTube hoặc mạng xã hội (ghi tên kênh). Mỗi tip có dòng **"Làm ngay:"** với 1 hành động cụ thể.
+4. **🔁 Luyện tập tuần này → Emoshadowing**: phần chốt, dẫn tới app.
+   - **1 cụm từ** (có trong app) dùng được ở nhiều hoàn cảnh.
+   - **3 câu ví dụ ở 3 hoàn cảnh**: một câu trong bài thi OPIc, một ở chỗ làm, một khi thuyết trình. Mỗi câu kèm gợi ý cảm xúc khi nói (hào hứng, nhẹ nhõm, tự hào…).
+   - **Cách luyện**: nghe, lặp lại theo cảm xúc vài lần, rồi **tự đặt 1 câu về chuyện của chính mình**.
+   - Nút **"Luyện cụm này trên Emoshadowing"** kèm 1 câu mời góp ý: "Bạn dùng thử và reply cho mình biết chỗ nào chưa tiện nhé". Không hứa tính năng nào mà người dùng chưa xác nhận. Không nhắc giá khi Koe chưa công bố.
+5. **▶️ Video mới trên kênh**: chỉ khi có.
+6. **Gửi cho một người bạn**, rồi **Kết**: hẹn tuần sau, ký **Koe**, 1 dòng P.S. mời reply.
 
 ## Giọng văn
 
-Xem chi tiết ở `references/style-guide.md`. Điểm chính:
+Xem `references/style-guide.md`. Tóm tắt: xưng "mình" và "bạn", câu ngắn, mỗi đoạn tối đa 3 câu. Tiếng Việt để giải thích, tiếng Anh chỉ cho câu hỏi thi và câu luyện. **Không đưa bài mẫu dài để học thuộc**, vì Koe muốn người học kể chuyện của chính họ. Tổng dài khoảng 600–900 chữ.
 
-- Xưng **"mình" – "bạn"**. Thân thiện như anh/chị đi trước chia sẻ kinh nghiệm, không giảng bài.
-- Câu ngắn. Đoạn tối đa 3 câu. Dùng gạch đầu dòng cho dễ đọc trên điện thoại.
-- Tiếng Việt cho giải thích; tiếng Anh chỉ cho câu hỏi, bài mẫu, cụm từ.
-- Thuật ngữ (Background Survey, Self-Assessment, Combo, Roleplay, IM/IH/AL) để nguyên tiếng Anh, giải thích ngắn lần đầu xuất hiện nếu cần.
-- Tổng độ dài: **khoảng 600–900 chữ** (không tính bài mẫu tiếng Anh). Dài hơn thì cắt.
+## Quy tắc chính xác
 
-## Quy tắc chính xác (quan trọng)
-
-- **Không bịa tin**, ngày thi, lệ phí, chính sách công ty, thống kê. Không chắc thì không viết.
-- Mỗi tin nhanh phải có nguồn và ngày. Tin từ cộng đồng ghi rõ "theo chia sẻ của..." chứ không viết như sự thật chính thức.
-- Không hứa hẹn kiểu "đảm bảo đạt AL", "mẹo bí mật qua mặt máy chấm".
-- Thông tin có thể đã cũ (lệ phí, lịch thi, quy định thi lại) → nhắc người đọc kiểm tra lại trên trang chính thức.
+- Phần 1 chỉ dùng tài liệu ACTFL hoặc opic.or.kr. Không chắc thì không viết.
+- Phần 2 luôn ghi đây là review của thí sinh, không viết như sự thật chính thức.
+- Không bịa tên người, câu trích, số liệu, lệ phí, tính năng app.
+- Không hứa "chắc chắn đạt AL".
 
 ## Đầu ra
 
-1. **Tiêu đề email**: dưới 50 ký tự, gợi tò mò, kèm số bản tin (vd: `#12 | Nói về "nhà bạn" sao cho lên IH`). Đưa thêm 2 phương án tiêu đề khác.
-2. **Preview text** (dòng xem trước): 1 câu dưới 90 ký tự.
-3. **Nội dung bản tin** bằng Markdown theo `references/template.md`.
-4. Cuối cùng, ngoài bản tin, liệt kê ngắn cho người dùng: phần nào bị bỏ vì thiếu đầu vào, và tin nào cần họ tự kiểm tra lại.
-
-5. **Bản HTML sẵn để gửi**: copy `examples/issue-01.html`, giữ nguyên toàn bộ style và màu thương hiệu (xem `references/brand.md`), chỉ thay chữ trong từng khối. Khối nào không có nội dung thì xoá cả khối. Lưu thành `newsletter/issue-XX.html` trong repo. Mỗi đoạn tô sáng tối đa 1 câu bằng nền `#C0DA9C`. Các chỗ `[LINK_...]` chưa có thì để nguyên và báo người dùng.
-
-Xem bản tin mẫu đầy đủ ở `examples/issue-01.html`.
+1. **Tiêu đề email** (dưới 50 ký tự, có số bản tin), kèm 2 phương án khác. **Preview** dưới 90 ký tự.
+2. **Bản HTML**: copy `examples/issue-01.html`, giữ nguyên style và màu (xem `references/brand.md`), chỉ thay chữ. Lưu thành `newsletter/issue-XX.html`. Mỗi đoạn tô sáng tối đa 1 câu.
+3. Nếu có công cụ tạo artifact: tạo một trang xem từ file HTML để Koe mở trên điện thoại, rồi gửi link.
+4. **Ghi chú cho Koe** (không gửi đi): chỗ nào là NHÁP cần sửa, tin nào cần tự kiểm tra, link `[...]` nào còn trống.

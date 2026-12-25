@@ -1,60 +1,40 @@
-# Khung bản tin
+# Khung chữ bản tin
 
-Giữ đúng thứ tự và tiêu đề phần. Bỏ phần 4 hoặc 6 nếu không có nội dung.
+Khung HTML đầy đủ: `examples/issue-01.html`. Đây là bản rút gọn để viết nháp.
 
 ```markdown
-**Tiêu đề:** #[số] | [tiêu đề chính]
-**Preview:** [1 câu dưới 90 ký tự]
+**Tiêu đề:** #[số] | [tiêu đề]
+**Preview:** [dưới 90 ký tự]
 
----
+[LỜI CHÀO — nguyên văn references/intro.md]
 
-[1. LỜI CHÀO — chép nguyên văn từ references/intro.md]
+## Tuần này có gì
+[2–3 câu] + ô liệt kê 4 phần
 
-## 📌 Tuần này có gì
+## 📘 Hiểu đúng OPIc
+**[1 ý từ ACTFL]** — [giải thích 2–4 câu]
+**Khi luyện nói, điều này nghĩa là:** [1–2 câu]
+Nguồn: [ACTFL, link]
 
-[2–3 câu: điểm nổi bật nhất + nhắc tên các phần còn lại]
+## 🇰🇷 Review đề thi thực tế ở Hàn
+- [điểm 1] — theo review của [nguồn], [ngày]
+- ... (2–4 điểm)
 
-## 🎤 Luyện nói tuần này: [Tên chủ đề]
+## 💡 Tips luyện thi
+**Tip của Koe:** [tip] — **Làm ngay:** [hành động]
+**Từ [tên kênh giáo viên]:** [tip] — **Làm ngay:** [hành động]
 
-> **Q.** [Câu hỏi OPIc bằng tiếng Anh]
-
-**Dàn ý 3 bước**
-1. [Mở]
-2. [Chi tiết]
-3. [Cảm xúc / Kết]
-
-**Bài mẫu (mức IH)**
-> [120–160 từ tiếng Anh]
-
-**Muốn lên AL?**
-- [điểm 1]
-- [điểm 2]
-- [điểm 3]
-
-> 💡 **Áp dụng cho bạn:** [1–2 câu biến bài mẫu thành chuyện của chính người đọc]
-
-## ⚡ Tin nhanh OPIc
-
-- **[Tiêu đề ngắn]** — [1–2 câu]. *(Nguồn: [tên], [ngày])*
-- ... (tối đa 4 tin)
-
-## 🧠 Mẹo hay tuần này
-
-**"[Câu trích / tên mẹo]"** — [người chia sẻ, nền tảng, ngày]
-
-[1–2 câu giải thích] 
-**Làm ngay:** [hành động cụ thể, 1–2 câu]
-
-**3 cụm từ ăn điểm**
-| Cụm từ | Nghĩa | Ví dụ |
+## 🔁 Luyện tập tuần này
+**Cụm từ:** [cụm có trong Emoshadowing]
+| Hoàn cảnh | Câu | Cảm xúc khi nói |
 |---|---|---|
-| ... | ... | ... |
+| Bài thi OPIc | ... | ... |
+| Chỗ làm | ... | ... |
+| Thuyết trình | ... | ... |
+**Cách luyện:** nghe → lặp lại theo cảm xúc → tự đặt 1 câu chuyện của bạn
+[Nút: Luyện cụm này trên Emoshadowing] + lời mời góp ý
 
-## ▶️ Video mới trên kênh
+## ▶️ Video mới (nếu có)
 
-**[Tiêu đề video]** — [1 câu vì sao nên xem]. 👉 [link]
-
----
-
-[Lời chào cuối ngắn + 1 lời kêu gọi trả lời email]
+Gửi cho một người bạn · Kết · Koe · P.S.
 ```
