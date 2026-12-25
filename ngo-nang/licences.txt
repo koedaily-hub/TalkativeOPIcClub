@@ -1,0 +1,8 @@
+NGÕ NẮNG – NGUỒN VÀ GIẤY PHÉP
+
+Hình 3D, nhân vật, bối cảnh, biểu tượng, lá bài, nhạc và hiệu ứng âm thanh: tự làm bằng code trong dự án này. Không dùng hình hay nhạc tải về.
+three.js 0.180 – MIT – https://github.com/mrdoob/three.js
+Be Vietnam Pro – SIL Open Font License 1.1 – qua gói @fontsource/be-vietnam-pro
+Lobster – SIL Open Font License 1.1 – qua gói @fontsource/lobster
+Giọng đọc tạm: tạo bằng mô hình Kokoro-82M – Apache License 2.0 – qua kokoro-onnx (MIT) – https://github.com/thewh1teagle/kokoro-onnx
+Công cụ đóng gói (không nằm trong game): Vite – MIT, vite-plugin-singlefile – MIT

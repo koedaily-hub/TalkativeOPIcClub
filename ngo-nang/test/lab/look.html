@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script type=module>
+import '@fontsource/lobster/400.css'; import '@fontsource/lobster/vietnamese-400.css'; import { Stage } from '/src/three/stage.js';
+await Promise.all([document.fonts.load('40px Lobster','Trà Đá'),document.fonts.load('40px Lobster','ế')]);
+window.S = new Stage(document.getElementById('c')); S.lock=1; window.show=(set,cast,moods,shot,off=.2,n=24)=>{ S.load(set,cast); for(const k in moods) S.people[k].mood(moods[k]); S.offY=S.offTo=off; const f=S.frame(...shot); S.go(f,9,true); for(let i=0;i<n;i++) { const r=S.R.render; if(i<n-1) S.R.render=()=>{}; S.tick(.05); S.R.render=r; } return S.R.info.render; }; window.ready=1;
+</script>

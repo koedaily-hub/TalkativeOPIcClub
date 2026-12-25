@@ -1,0 +1,25 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { ACTS, PHRASES, TIPS } from '../src/data/content.js';
+import { judge, best, tip, norm } from '../src/game/matcher.js';
+const ctx = (a, t) => { const T = ACTS[a].turns[t]; return { cards: T.cards.map(c => c.p), k: T.k }; };
+test('mọi câu mẫu đều trúng ở đúng lượt của nó', () => {
+  for (const a of ACTS) for (const T of a.turns) for (const c of T.cards) {
+    const j = judge(c.en, { cards: T.cards.map(x => x.p), k: T.k }); assert.equal(j.r, 'hit', c.en); assert.equal(j.p, c.p, c.en); assert.equal(j.tip ?? null, null, 'câu mẫu bị góp ý: ' + c.en); } });
+const M1 = ctx(0, 0), cases = [
+  ['i am really sorry your birthday slipped my mind yesterday', 'hit'], ['um your uh birthday it slipped uh my mind sorry', 'hit'],
+  ['Meet, I am sorry, your birthday slipped my mind', 'hit'], ['sorry your birthday sleep my mind', 'hit'],
+  ['I am so sorry I forgot your birthday', 'near'], ['sorry', 'near'], ['slipped my mind', 'only'],
+  ["I don't care about your birthday", 'off'], ['the train leaves at seven tomorrow morning', 'off'], ['', 'silent'], ['um uh', 'silent'], ['banana', 'unclear'] ];
+for (const [s, r] of cases) test(`"${s}" → ${r}`, () => assert.equal(judge(s, M1).r, r));
+test('nói trái ý bằng chính cụm từ', () => { assert.equal(judge("you can't count on me next year", ctx(0, 4)).r, 'off'); assert.equal(judge("I won't make it up to you", ctx(0, 2)).r, 'off'); });
+test('không nhầm câu rủ có "why don\'t"', () => assert.equal(judge("why don't you give it a try with me", ctx(2, 5)).r, 'hit'));
+test('nghe lệch vẫn nhận', () => { assert.equal(judge('let me make up to you with dinner', ctx(0, 2)).r, 'hit'); assert.equal(judge('know wonder you are so tired', ctx(1, 0)).r, 'hit'); assert.equal(judge('nah the think is nobody knows your cakes', ctx(2, 2)).r, 'hit'); });
+test('chọn phương án nghe tốt nhất', () => assert.equal(best(['your birthday slept in my mine', 'your birthday slipped my mind sorry'], M1).r, 'hit'));
+test('phương án chính trái ý thì không cứu', () => assert.equal(best(["I don't care about it", 'sorry your birthday slipped my mind'], M1).r, 'off'));
+test('câu của mình: không nhận câu mẫu, nhận câu tự đặt', () => {
+  const o = { cards: ['slipped'], own: true, samples: ["I'm so sorry! Your birthday completely slipped my mind."] };
+  assert.equal(judge('so sorry your birthday completely slipped my mind', o).r, 'copy'); assert.equal(judge('last week my meeting with the client slipped my mind', o).r, 'hit'); assert.equal(judge('it slipped my mind', o).r, 'only'); });
+test('mỗi câu tối đa một góp ý, đúng chỗ', () => { assert.match(tip(norm('let me make up to you')), /it/); assert.match(tip(norm('I very sorry')), /m/); assert.equal(tip(norm("I'm so sorry I forgot")), null); });
+test('mỗi cụm gặp ở ít nhất 2 nhân vật/hoàn cảnh', () => { for (const p in PHRASES) { const n = new Set(ACTS.flatMap(a => a.turns.filter(t => t.cards.some(c => c.p === p)).map(t => a.id))); assert.ok(n.size >= 2, p); } });
+test('lượt nào cũng có lời đáp cho mọi thái độ, từ 2 lá trở lên', () => { ACTS.forEach((a, i) => a.turns.forEach((t, j) => { t.att.forEach(x => assert.ok(t.hit[x], a.id + j + x)); if (i || j) assert.ok(t.cards.length >= 2); })); });
+test('lời nhân vật ngắn (mỗi câu tối đa 15 từ)', () => { const L = ACTS.flatMap(a => [...a.turns.flatMap(t => [t.s, t.near, t.off, ...Object.values(t.hit)]), ...a.own.flatMap(o => [o.s, o.r])]); for (const x of L) for (const s of x.en.split(/[.!?]+ /)) assert.ok(s.split(' ').length <= 15, s); });

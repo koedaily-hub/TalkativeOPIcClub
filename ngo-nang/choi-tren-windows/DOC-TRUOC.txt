@@ -1,0 +1,14 @@
+﻿NGÕ NẮNG – cách mở trên Windows
+
+1. Bấm chuột phải vào tệp zip, chọn "Extract All" (Giải nén tất cả). Phải giải nén trước, đừng mở ngay trong zip.
+2. Bấm đúp MO-GAME.bat.
+   Nếu Windows hiện "Windows protected your PC": bấm "More info", rồi "Run anyway".
+   Cảnh báo này hiện vì tệp chưa có chữ ký của nhà phát hành.
+3. Game mở bằng Chrome (nếu chưa có Chrome thì bằng Edge). Khi được hỏi, bấm "Cho phép" micro.
+4. Giữ cửa sổ đen mở trong lúc chơi. Chơi xong thì đóng lại.
+
+Nếu MO-GAME.bat không chạy được: vào thư mục game, bấm đúp index.html.
+Cách này vẫn chơi được, nhưng trình duyệt có thể hỏi quyền micro nhiều lần.
+
+Cần có mạng để trình duyệt chuyển giọng nói thành chữ. Mất mạng thì game chuyển sang ghi âm.
+Phím tắt: phím cách = micro, H = ẩn giao diện, P = chụp ảnh.

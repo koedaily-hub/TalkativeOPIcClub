@@ -1,0 +1,6 @@
+import a from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url'; import av from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url';
+import b from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-600-normal.woff2?url'; import bv from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-600-normal.woff2?url';
+import c from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-800-normal.woff2?url'; import cv from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-800-normal.woff2?url';
+import l from '@fontsource/lobster/files/lobster-latin-400-normal.woff2?url'; import lv from '@fontsource/lobster/files/lobster-vietnamese-400-normal.woff2?url';
+const VI = 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB';
+export const fonts = () => Promise.all([['Be Vietnam Pro',a,av,'400'],['Be Vietnam Pro',b,bv,'600'],['Be Vietnam Pro',c,cv,'800'],['Lobster',l,lv,'400']].flatMap(([n,x,y,w]) => [new FontFace(n,`url(${x})`,{ weight:w }), new FontFace(n,`url(${y})`,{ weight:w, unicodeRange:VI })]).map(f => { document.fonts.add(f); return f.load().catch(() => {}); }));
