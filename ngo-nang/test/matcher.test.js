@@ -1,40 +1,60 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { ACTS, PHRASES, TIPS } from '../src/data/content.js';
-import { judge, best, tip, norm } from '../src/game/matcher.js';
-const ctx = (a, t) => { const T = ACTS[a].turns[t]; return { cards: T.cards.map(c => c.p), k: T.k }; };
-test('mọi câu mẫu đều trúng ở đúng lượt của nó', () => {
-  for (const a of ACTS) for (const T of a.turns) for (const c of T.cards) {
-    const j = judge(c.en, { cards: T.cards.map(x => x.p), k: T.k }); assert.equal(j.r, 'hit', c.en); assert.equal(j.p, c.p, c.en); assert.equal(j.tip ?? null, null, 'câu mẫu bị góp ý: ' + c.en); } });
-const M1 = ctx(0, 0), cases = [
-  ['i am really sorry your birthday slipped my mind yesterday', 'hit'], ['um your uh birthday it slipped uh my mind sorry', 'hit'],
-  ['Meet, I am sorry, your birthday slipped my mind', 'hit'], ['sorry your birthday sleep my mind', 'hit'],
-  ['I am so sorry I forgot your birthday', 'near'], ['sorry', 'near'], ['slipped my mind', 'only'],
-  ["I don't care about your birthday", 'off'], ['the train leaves at seven tomorrow morning', 'off'], ['', 'silent'], ['um uh', 'silent'], ['banana', 'unclear'] ];
-for (const [s, r] of cases) test(`"${s}" → ${r}`, () => assert.equal(judge(s, M1).r, r));
-test('nói trái ý bằng chính cụm từ', () => { assert.equal(judge("you can't count on me next year", ctx(0, 4)).r, 'off'); assert.equal(judge("I won't make it up to you", ctx(0, 2)).r, 'off'); });
-test('không nhầm câu rủ có "why don\'t"', () => assert.equal(judge("why don't you give it a try with me", ctx(2, 5)).r, 'hit'));
-test('nghe lệch vẫn nhận', () => { assert.equal(judge('let me make up to you with dinner', ctx(0, 2)).r, 'hit'); assert.equal(judge('know wonder you are so tired', ctx(1, 0)).r, 'hit'); assert.equal(judge('nah the think is nobody knows your cakes', ctx(2, 2)).r, 'hit'); });
-test('chọn phương án nghe tốt nhất', () => assert.equal(best(['your birthday slept in my mine', 'your birthday slipped my mind sorry'], M1).r, 'hit'));
-test('phương án chính trái ý thì không cứu', () => assert.equal(best(["I don't care about it", 'sorry your birthday slipped my mind'], M1).r, 'off'));
-test('câu của mình: không nhận câu mẫu, nhận câu tự đặt', () => {
-  const o = { cards: ['slipped'], own: true, samples: ["I'm so sorry! Your birthday completely slipped my mind."] };
-  assert.equal(judge('so sorry your birthday completely slipped my mind', o).r, 'copy'); assert.equal(judge('last week my meeting with the client slipped my mind', o).r, 'hit'); assert.equal(judge('it slipped my mind', o).r, 'only'); });
-test('mỗi câu tối đa một góp ý, đúng chỗ', () => { assert.match(tip(norm('let me make up to you')), /it/); assert.match(tip(norm('I very sorry')), /m/); assert.equal(tip(norm("I'm so sorry I forgot")), null); });
-test('mỗi cụm gặp ở ít nhất 2 nhân vật/hoàn cảnh', () => { for (const p in PHRASES) { const n = new Set(ACTS.flatMap(a => a.turns.filter(t => t.cards.some(c => c.p === p)).map(t => a.id))); assert.ok(n.size >= 2, p); } });
-test('lượt nào cũng có lời đáp cho mọi thái độ, từ 2 lá trở lên', () => { ACTS.forEach((a, i) => a.turns.forEach((t, j) => { t.att.forEach(x => assert.ok(t.hit[x], a.id + j + x)); if (i || j) assert.ok(t.cards.length >= 2); })); });
-test('lời nhân vật ngắn (mỗi câu tối đa 15 từ)', () => { const L = ACTS.flatMap(a => [...a.turns.flatMap(t => [t.s, t.near, t.off, ...Object.values(t.hit)]), ...a.own.flatMap(o => [o.s, o.r])]); for (const x of L) for (const s of x.en.split(/[.!?]+ /)) assert.ok(s.split(' ').length <= 15, s); });
-import { reply } from '../src/game/matcher.js';
-const full = (a, t) => { const T = ACTS[a].turns[t]; return { cards: T.cards.map(c => c.p), k: T.k, bad: T.bad, need: T.need }; };
-test('câu mẫu không bị coi là trái ý theo luật từng lượt', () => { for (const a of ACTS) for (const T of a.turns) for (const c of T.cards) assert.equal(judge(c.en, { cards: T.cards.map(x => x.p), k: T.k, bad: T.bad, need: T.need }).r, 'hit', c.en); });
-const said = [ [0,2,"To be honest, I don't want to pay for dinner",'off'], [0,5,'Yes, I bought a present for you. It is at my home','near'], [0,6,'Saturday I am busy, I can not come','off'], [1,0,'No wonder you are happy','off'], [1,2,'The thing is, it was not me, it was my neighbor','off'],
-  [1,4,'We can work something out, I will sing louder','off'], [1,5,'I will stop singing at nine oclock','near'], [1,6,'Get out of here, you can count on me','off'], [1,6,"please don't leave, you can count on me",'hit'], [1,1,'to be honest that is terrible news','near'], [2,1,'to be honest it is not bad, I love it','hit'], [0,4,"you can count on me I won't forget",'hit'], [0,6,"I'll be there and I'll make it up to you",'hit'], [1,4,'we can work something out I will stop at 9:00','hit'] ];
-for (const [a, t, s, r] of said) test(`${ACTS[a].id} lượt ${t + 1}: "${s}" → ${r}`, () => assert.equal(judge(s, full(a, t)).r, r));
-test('nhân vật chỉ nhắc điều người chơi đã nói', () => { const r = (a, t, s, x) => reply(ACTS[a].turns[t], s, x).en; assert.match(r(1,4,'no singing after nine','bold'), /Nine/); assert.doesNotMatch(r(1,4,'we can work it out together my friend','bold'), /Nine/); assert.doesNotMatch(r(1,5,'what if we buy a karaoke together','sincere'), /Family/); assert.match(reply(ACTS[0].own[2], 'no one can count on me I am lazy', '').en, /come on/); });
-test('sửa lỗi người Việt hay mắc', () => { assert.match(tip(norm('my wife birthday slipped my mind')), /'s/); assert.match(tip(norm('yesterday I forget the meeting')), /went/); assert.equal(tip(norm("my wife's birthday slipped my mind yesterday")), null); assert.match(tip(norm('I very like pizza')), /really/); assert.equal(tip(norm('she has a cake and he works late')), null); });
-test('chuyện đời thật không bị chặn vì phủ định', () => assert.equal(judge('no one can count on me because I am not on time', { cards: ['count'], own: true }).r, 'hit'));
-const said2 = [ [2,2,'You must not give up, I will help you sell cake on Facebook','near'], [2,6,'You are the best baker in the world','near'], [0,1,'Please forgive me my friend','near'], [1,0,'Your face is so sad, what happened?','near'], [3,0,"Let's eat in the bakery, it is dry",'near'], [2,4,'What if we sell the shop and go to the beach?','off'], [2,6,'No, never','unclear'], [2,2,'just give up','off'], [0,0,'the purple elephant drives a taxi','off'] ];
-for (const [a, t, s, r] of said2) test(`vòng 2: ${ACTS[a].id} lượt ${t + 1}: "${s}" → ${r}`, () => assert.equal(judge(s, full(a, t)).r, r));
-test('có cụm mà lạc chuyện thì bị hỏi lại, câu mẫu thì không', () => { assert.ok(judge('To be honest I am tired and I want go home', full(0, 1)).drift); for (const A of ACTS) A.turns.forEach(T => T.cards.forEach(c => assert.ok(!judge(c.en, { cards: T.cards.map(x => x.p), k: T.k }).drift, c.en))); });
-test('thú nhận không cần cụm vẫn được hiểu', () => assert.ok(judge('I am sorry, I sing very loud', full(1, 1)).told));
-test('mẹo mới', () => { assert.match(tip(norm('yesterday I help he move house')), /him|ed/); for (const s of ['because she know it','it smell bad','I have never give up','I want go home']) assert.ok(tip(norm(s)), s); for (const s of ['I helped him yesterday','she knows me','I want to go home','I have never given up','make it smell good','I love she is happy']) assert.equal(tip(norm(s)), null, s); });
-test('không câu nào của game bị mẹo ngữ pháp bắt lỗi', () => { for (const A of ACTS) A.turns.forEach(T => { [T.s, T.near, T.off, T.no, ...(T.on || []).map(x => x[1]), ...Object.values(T.hit), ...T.cards].filter(Boolean).forEach(x => assert.equal(tip(norm(x.en)), null, x.en)); }); });
+import { ACTS, PHRASES, TIPS, TOPICS, ALT } from '../src/data/content.js';
+import { judge, best, tip, norm, reply, findPhrase } from '../src/game/matcher.js';
+const full = (a, t) => { const T = ACTS[a].turns[t]; return { cards: T.cards.map(c => c.p), k: T.k, bad: T.bad, need: T.need, free: T.free }; };
+const ownCtx = (a, i) => ({ cards: ACTS[a].own[i].cards, own: true, samples: ACTS.flatMap(x => x.turns.flatMap(t => t.cards.map(c => c.en))).concat(Object.values(PHRASES).map(p => p.s.en)) });
+const all = f => ACTS.forEach((a, i) => a.turns.forEach((T, j) => f(a, i, T, j)));
+const sum = (n, f) => test(n, f);
+
+sum('đủ 8 topic Done, 66 cụm của Koe và 2 khung câu', () => { const n = Object.entries(TOPICS).map(([k, t]) => [k, t.ids.length]); assert.equal(n.length, 9); assert.equal(n.filter(x => x[0] !== 'frame').reduce((s, x) => s + x[1], 0), 66); });
+sum('mỗi topic có trong đúng một màn, và cụm nào cũng dùng được ở phần tự kể', () => { const t = ACTS.flatMap(a => a.topics); assert.equal(new Set(t).size, 8); assert.equal(t.length, 8); for (const p in PHRASES) assert.ok(ACTS.some(a => a.own.some(o => o.cards.includes(p))), p); });
+sum('hai khung câu có mặt ở cả bốn màn', () => ACTS.forEach(a => ['like','way'].forEach(p => assert.ok(a.turns.some(t => t.cards.some(c => c.p === p)), a.id + p))));
+sum('câu mẫu trong file của Koe được nhận đúng cụm', () => { for (const p in PHRASES) { assert.ok(findPhrase(PHRASES[p].s.en, p), p); assert.equal(tip(norm(PHRASES[p].s.en)), null, p); } });
+sum('mọi câu mẫu trúng ở đúng lượt, không lạc, không bị góp ý', () => all((a, i, T, j) => T.cards.forEach(c => { const r = judge(c.en, full(i, j)); assert.equal(r.r, 'hit', c.en); assert.equal(r.p, c.p, c.en); assert.ok(!r.drift, 'lạc: ' + c.en); assert.equal(r.tip ?? null, null, c.en); })));
+sum('câu đọc đổi thái độ cũng là câu trong chuyện', () => ALT.forEach(([p, en, x]) => assert.ok(ACTS.some(a => a.turns.some(t => t.cards.some(c => c.p === p && c.en === en && c.a !== x))), en)));
+sum('lượt nào cũng có lời đáp cho mọi thái độ, câu mẫu đúng thái độ có sẵn, từ 2 lá trở lên', () => all((a, i, T, j) => { T.att.forEach(x => assert.ok(T.hit[x], a.id + j + x)); T.cards.forEach(c => assert.ok(T.att.includes(c.a), c.en)); if (i || j) assert.ok(T.cards.length >= 2); }));
+const lines = () => { const L = []; all((a, i, T) => L.push(T.s, T.near, T.off, T.no, ...(T.on || []).map(x => x[1]), ...Object.values(T.hit))); ACTS.forEach(a => a.own.forEach(o => L.push(o.s, o.r, ...o.on.map(x => x[1])))); return L.filter(Boolean); };
+sum('lời nhân vật ngắn (mỗi câu tối đa 15 từ), không có gạch dài', () => lines().forEach(x => { assert.doesNotMatch(x.en + x.vi, /—/); for (const s of x.en.split(/[.!?]+ /)) assert.ok(s.split(' ').length <= 15, s); }));
+sum('không câu nào của game bị mẹo ngữ pháp bắt lỗi', () => lines().forEach(x => assert.equal(tip(norm(x.en)), null, x.en)));
+sum('lời đáp theo từ khoá luôn hợp thái độ của lượt', () => all((a, i, T) => (T.on || []).forEach(x => x[2] && assert.ok(T.att.includes(x[2])))));
+
+const R = [
+  // màn 1
+  [0,0,'I am so sorry I forgot your birthday','near'], [0,0,'to be honest I forgot, sorry','hit'], [0,0,'sorry','near'], [0,0,'to be honest','only'], [0,0,"I don't care about your birthday",'off'], [0,0,'the purple elephant drives a taxi','off'], [0,0,'','silent'], [0,0,'um uh','silent'], [0,0,'banana','unclear'], [0,0,'To be honest I am not sorry','off'],
+  [0,1,"I'm really into football and coffee",'hit'], [0,1,'I used to live in Da Nang with my grandmother','hit'], [0,1,'I like to read books at night','near'], [0,1,"I don't want to tell you",'off'],
+  [0,2,'I am good at listening to people','hit'], [0,2,'dancing is my hidden talent','hit'], [0,2,'I can play the guitar very well','near'],
+  [0,3,"I'm a big fan of horror movies",'hit'], [0,3,'watching a comedy cheers me up every time','hit'], [0,3,'Do you want to watch a movie with me','near'], [0,3,"I don't like movies",'off'],
+  [0,4,'what I like the most about the movie is the music','hit'], [0,4,'What I like most about it is the main actor','hit'], [0,4,'it is a boring movie','off'],
+  [0,5,'crying is a perfect way to feel better','hit'], [0,5,'I cried my eyes out when I watched it','hit'], [0,5,"please don't cry",'off'],
+  [0,6,'What I like the most about you is your smile','hit'], [0,6,"I don't want you to come",'off'], [0,6,'because you are my best friend','near'],
+  // màn 2
+  [1,0,'You need to take a break my friend you look tired','hit'], [1,0,'you should go to bed and sleep','near'], [1,0,'you look so happy today','off'], [1,0,'Your face is so sad, what happened?','near'],
+  [1,1,'to be honest that is terrible news','near'], [1,1,'it was me, I sing to unwind','hit'], [1,1,'It was my neighbor','off'],
+  [1,2,'singing is the best way to relax for me','hit'], [1,2,'it helps me to clear my mind after work','hit'], [1,2,'to be honest it was not me','off'],
+  [1,3,'my favorite spot is the balcony with your plants','hit'], [1,3,'your room is small and ugly','off'], [1,4,'let us take a stroll in the park','hit'], [1,4,'we can go out to get fresh air','hit'], [1,4,'we should walk to the lake','near'],
+  [1,5,'I will stop singing at nine oclock','near'], [1,5,'no singing after ten so you can recharge your battery','hit'], [1,5,'I will sing louder','off'],
+  [1,6,'what I like the most about this lane is you','hit'], [1,6,'Get out of here','off'], [1,6,"please don't leave, you should feel at home here",'hit'],
+  // màn 3
+  [2,0,'sorry I ate out with my friends','hit'], [2,1,'the smell of this cake makes me hungry','hit'], [2,1,'can I have another helping please','hit'], [2,1,'it is not good, too sweet','off'], [2,1,'it is not bad, I love it','near'],
+  [2,2,'your shop is the best part of my morning','hit'], [2,2,'just give up','off'], [2,2,'You must not give up, we love your cakes','near'],
+  [2,3,'a new oven can save you so much time','hit'], [2,3,'a machine makes your work easier','hit'], [2,3,'I will help you every day','near'], [2,4,'it is worth every penny','only'], [2,4,'the machine is worth every penny','hit'], [2,4,'It is too expensive','off'], [2,4,'it is on sale now half price','hit'],
+  [2,5,'you can sell your cakes online','hit'], [2,5,'people can order take out from your shop','hit'], [2,5,'what if we sell the shop and go to the beach','off'], [2,6,"you won't regret it, we will help you",'hit'], [2,6,'at first I hesitated but now I love my new job','hit'], [2,6,'You are the best baker in the world','near'], [2,6,'you will regret it','off'], [2,6,'No, never','unclear'],
+  // màn 4
+  [3,0,"it didn't go as planned but the food is good",'hit'], [3,0,"Let's eat in the bakery, it is dry",'near'], [3,0,"let's make the best of it and eat under the umbrella",'hit'], [3,1,'you cannot live without your phone','hit'], [3,1,'put it in rice','near'],
+  [3,2,'I stay in touch with my family by phone','hit'], [3,2,'I use it to call my mother every day','near'], [3,3,'we got stuck in a traffic jam on the way to Ha Long','hit'], [3,3,'last year I went to Sapa and it rained','near'],
+  [3,4,'we can gather around this table every week','hit'], [3,4,'having dinner is a great way to stay together','hit'], [3,4,'this is the last time','off'], [3,5,'it turned out to be our grandma','hit'], [3,5,'it was grandma','near'], [3,5,'what I like the most about grandma is her smile','hit'],
+];
+for (const [a, t, s, r] of R) test(`${ACTS[a].id} ${t + 1}: "${s}" → ${r}`, () => assert.equal(judge(s, full(a, t)).r, r));
+sum('có cụm mà lạc chuyện thì bị hỏi lại', () => { assert.ok(judge('To be honest I am cooking a purple elephant', full(1, 0)).drift); assert.ok(judge('what I like the most about London is the queen', full(1, 6)).drift); });
+sum('thú nhận không cần cụm vẫn được hiểu', () => assert.ok(judge('I am sorry, I sing very loud', full(1, 1)).told));
+const O = [ [0,0,'I used to be a singer in a small bar','hit'], [0,0,'People are surprised that I can speak Korean','hit'], [0,0,"I'm an introvert but I love parties",'hit'], [0,0,'I have two cats and one dog','near'], [0,1,'the plot twist made me cry my eyes out','hit'], [0,1,'I can relate to the mother in the story','hit'], [0,1,'I am good at football','near'], [0,2,'for me sleeping is a perfect way to feel better','hit'],
+  [1,0,'I curl up on the sofa and watch my phone','hit'], [1,0,'I spend most of my time in the kitchen with my two cats','hit'], [1,1,'I sit on a bench near the lake and listen to music','hit'], [1,1,'the park is within walking distance from my office','hit'], [1,2,'what I like the most about my street is the coffee shop','hit'],
+  [2,0,'my father makes a big meal and we eat together','hit'], [2,0,'I order takeout because I am lazy','hit'], [2,1,"I bought an air fryer and I don't regret it",'hit'], [2,1,'I use it every day to cook dinner for my kids','hit'], [2,2,'What I like the most about weekends is sleeping late','hit'],
+  [3,0,'we missed the last bus and it started pouring','hit'], [3,0,'We had to change our plan and stay in the hotel','hit'], [3,1,'I would feel anxious because I pay by phone','hit'], [3,1,'I check my phone every five minutes','hit'], [3,1,"I can't live without my phone",'copy'] ];
+for (const [a, i, s, r] of O) test(`tự kể ${ACTS[a].id} ${i + 1}: "${s}" → ${r}`, () => assert.equal(judge(s, ownCtx(a, i)).r, r));
+sum('không nhận nhầm cụm nghe gần giống', () => { const no = [['my favorite sport is football','spot'], ['I love about it','laugh'], ['I am on the beach','bench'], ['good and nice','good'], ['I like it','like'], ['the best way','way'], ['stuck in the rain','traffic'], ['I live with my mother','without']]; for (const [s, p] of no) assert.equal(findPhrase(s, p), null, s + ' ~ ' + p); });
+sum('phương án nghe tốt nhất, trừ khi câu chính trái ý', () => { assert.equal(best(['to bee on nest I forgot your birthday sorry', 'to be honest I forgot your birthday sorry'], full(0, 0)).r, 'hit'); assert.equal(best(["I don't care about it", 'to be honest sorry I forgot'], full(0, 0)).r, 'off'); });
+sum('nhân vật chỉ nhắc điều người chơi đã nói', () => { const r = (a, t, s, x) => reply(ACTS[a].turns[t], s, x).en; assert.match(r(1,5,'no singing after nine','bold'), /Nine/); assert.doesNotMatch(r(1,5,'I will be quiet at night my friend','bold'), /Nine/); assert.doesNotMatch(r(0,3,'I am a fan of action movies','plead'), /Cartoon|Scary|Funny/); assert.match(r(0,3,'I love scary movies','bold'), /Scary/); });
+const T1 = ['my wife birthday was yesterday','yesterday I forget the meeting','I very like pizza','because she know it','it smell bad','I have never give up','I want go home','what I like the most about it the music','singing is a perfect way to relaxing','for me cook is a perfect way to relax','I use to live here','I am good in cooking','I really into music','yesterday I help he move house'];
+const T0 = ["my wife's birthday was yesterday",'she has a cake and he works late','she knows me','I want to go home','I have never given up','what I like the most about it is the music','singing is a perfect way to relax','cooking is a perfect way to relax','I used to live here','I am good at cooking',"I'm really into music",'I helped him yesterday','a perfect way to bring people together','I like to cook because cooking is a great way to relax',"what I like the most is the food"];
+sum('mẹo ngữ pháp: bắt đúng lỗi, không sửa nhầm câu đúng', () => { T1.forEach(s => assert.ok(tip(norm(s)), 'sót: ' + s)); T0.forEach(s => assert.equal(tip(norm(s)), null, 'sửa nhầm: ' + s)); });

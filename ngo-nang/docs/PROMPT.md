@@ -24,25 +24,25 @@ Nguyên tắc không được phá:
 Người Việt đi làm, 23–35 tuổi, trình độ trung bình: hiểu khá nhưng nói chậm. Chơi 5–8 phút lúc nghỉ trưa hoặc buổi tối. Người luyện OPIc cũng chơi được. Rào cản chính là không có sẵn cụm từ để bật ra, rào cản phụ là nói đều đều.
 
 Đo sau khi chơi hết 3 màn và cảnh kết:
-- Dùng được cả 10 cụm từ, mỗi cụm ở ít nhất 2 hoàn cảnh.
+- Dùng được 2 khung câu và ít nhất 4 cụm của mỗi topic, trong đó có câu kể về chính mình.
 - Tự đặt ít nhất 5 câu của riêng mình.
 - Cần gợi ý ít hơn khi gặp lại cụm từ so với lần đầu.
 
-Game tự đếm và hiện trong "Sổ tay ngõ", tách riêng lượt máy nhận và lượt tự đánh giá. Mục tiêu 30 cụm trong 2 tuần để bản sau.
+Game tự đếm và hiện trong "Sổ tay ngõ", tách riêng lượt máy nhận và lượt tự đánh giá.
 
 ## 3. Lối chơi
 
 **Vòng chơi:** nhân vật nói → chọn thái độ (Năn nỉ, Chân thành, Tự tin, Đùa) → chọn lá cụm từ (2–3 lá, ít nhất 2 lá dùng được; riêng lượt đầu tiên chỉ 1 lá) → chạm micro và nói câu của mình → nhân vật phản ứng bằng nét mặt, động tác, thời tiết, lời đáp. Thái độ đã chọn làm đổi lời đáp. Thái độ có sẵn một lựa chọn, lá bài không bắt buộc chọn trước: bấm micro là nói được ngay. Nhân vật chỉ nhắc tới điều người chơi thật sự đã nói.
 
-**Phút đầu tiên (Mít):** máy quay lướt qua ngõ nắng rồi dừng ở Mít dưới mây mưa, tên NGÕ NẮNG hiện ra như biển hiệu vẽ tay, tối đa 6 giây, chạm để bỏ qua. Mít: "Oh. Look who finally remembered me." Người chơi chọn thái độ, có sẵn khung câu "I'm so sorry! Your birthday ___". Trước khi trình duyệt xin quyền micro, giải thích vì sao cần và giọng nói được xử lý ở đâu. Không đăng ký, không hướng dẫn dài.
+**Phút đầu tiên (Mít):** máy quay lướt qua ngõ nắng rồi dừng ở Mít dưới mây mưa, tên NGÕ NẮNG hiện ra như biển hiệu vẽ tay, tối đa 6 giây, chạm để bỏ qua. Mít: "Oh. Look who finally remembered me." Người chơi chọn thái độ, có sẵn khung câu "To be honest, I ___". Trước khi trình duyệt xin quyền micro, giải thích vì sao cần và giọng nói được xử lý ở đâu. Không đăng ký, không hướng dẫn dài.
 
 **Các màn:**
-1. **Mít (Maya)**, bạn thân bị quên sinh nhật. Đích: tha lỗi. Cụm mới: slipped my mind, make it up to you, to be honest, count on me. Hiểu nhầm hài: tưởng được tặng một trăm quả mít. Cuối màn: tấm thiệp không ký tên.
-2. **Tèo (Daniel)**, khách thuê mất ngủ ba đêm vì karaoke, định dọn đi. Đích: thoả thuận giờ hát và ở lại. Giữa màn lộ ra người hát chính là người chơi. Cụm mới: no wonder, the thing is, work something out. Gặp lại: to be honest, make it up to you, count on me. Hiểu nhầm hài: tưởng được mời song ca, đeo kính râm. Cuối màn: tấm thiệp thứ hai, cùng nét chữ.
-3. **Na (Rosa)**, chủ tiệm bánh sắp đóng cửa. Đích: thử thêm một tháng. Cụm mới: look on the bright side, what if we, give it a try. Gặp lại: slipped my mind, no wonder, the thing is, work something out, count on me. Hiểu nhầm hài: tưởng bạn mua cả tiệm. Cuối màn: thiệp mời cả ngõ ra sân giếng tối thứ Bảy.
-4. **Cảnh kết ở sân giếng**, 2–3 phút, đủ ba nhân vật: mưa giữa bữa, Tèo sợ mắm tôm, bàn chuyện gặp lại mỗi tuần. Bà cụ đầu ngõ nhận mình viết ba tấm thiệp. Tấm thứ tư gửi người chơi, đóng dấu Hội An, không phải bà viết. Bản đồ hiện Hội An, Hạ Long, Đà Lạt ghi "Sắp mở".
+1. **Mít (Maya)**, bạn thân bị quên sinh nhật. Đích: tha lỗi. Hiểu nhầm hài: tưởng được tặng một trăm quả mít. Cuối màn: tấm thiệp không ký tên.
+2. **Tèo (Daniel)**, khách thuê mất ngủ ba đêm vì karaoke, định dọn đi. Đích: thoả thuận giờ hát và ở lại. Giữa màn lộ ra người hát chính là người chơi. Hiểu nhầm hài: tưởng được mời song ca, đeo kính râm. Cuối màn: tấm thiệp thứ hai, cùng nét chữ.
+3. **Na (Rosa)**, chủ tiệm bánh sắp đóng cửa. Đích: thử thêm một tháng. Hiểu nhầm hài: tưởng bạn mua cả tiệm. Cuối màn: thiệp mời cả ngõ ra sân giếng tối thứ Bảy.
+4. **Cảnh kết ở sân giếng**, khoảng 5 phút, đủ ba nhân vật: mưa giữa bữa, điện thoại của Tèo bị ướt, kể chuyện đi chơi trục trặc, bàn chuyện gặp lại mỗi tuần. Bà cụ đầu ngõ nhận mình viết ba tấm thiệp. Tấm thứ tư gửi người chơi, đóng dấu Hội An, không phải bà viết. Bản đồ hiện Hội An, Hạ Long, Đà Lạt ghi "Sắp mở".
 
-**Góc của mình**, cuối mỗi màn trừ cảnh kết: nhân vật hỏi 3 câu về đời thật. Câu được tính khi có cụm từ, thêm ít nhất 3 từ khác, và không trùng câu mẫu.
+**Góc của mình**, cuối mỗi màn: nhân vật hỏi 2–3 câu về đời thật, đúng kiểu câu hỏi của topic. Câu được tính khi có cụm từ, thêm ít nhất 2 từ khác, và không trùng câu mẫu.
 
 **Góc nghe lại:** chọn một câu hay, nói lại để ghi âm, nghe giọng mình cạnh giọng mẫu cùng thái độ, rồi tự nhận xét "Giống rồi" hoặc "Nói lại". Không có điểm.
 
@@ -59,40 +59,32 @@ Không phân biệt hoa thường, dấu câu, dạng viết tắt; chấp nhậ
 
 **Sửa lỗi:** tối đa một góp ý ngắn sau khi chuyện đã đi tiếp. Ưu tiên dạng của cụm từ, rồi lỗi đổi nghĩa, rồi cách nói tự nhiên. Chỉ sửa khi luật chắc chắn đúng.
 
-**Độ khó:** màn 1 có khung câu rồi ẩn dần; màn 2 cụm cũ quay lại trong hoàn cảnh mới; màn 3 và cảnh kết cần thêm lý do hoặc đề nghị.
+**Độ khó:** màn 1 có khung câu rồi ẩn dần; từ màn 2, hai khung câu quay lại trong topic mới; màn 3 và cảnh kết cần thêm lý do hoặc đề nghị.
 
-**Thưởng:** lá bài 3 cấp: dùng được; dùng ở hai câu chuyện; thêm câu của riêng mình. Ngõ sáng và vui dần. Chuyện dang dở là lý do chính để quay lại. Không chuỗi ngày, không trừ điểm, không mua bán.
+**Thưởng:** lá bài 3 cấp: dùng được; dùng ở hai tình huống; thêm câu của riêng mình. Ngõ sáng và vui dần. Chuyện dang dở là lý do chính để quay lại. Không chuỗi ngày, không trừ điểm, không mua bán.
 
 **Emoshadowing:** cuối mỗi màn hiện một thẻ nhỏ "Muốn luyện nói có cảm xúc kỹ hơn? Sang Emoshadowing của Koe nhé.", mở https://emoshadowing.koedaily.com trong thẻ mới, có nút "Để sau". Không nói rằng cụm từ trong màn đã có sẵn trong app.
 
 ## 4. Nội dung nói
 
-Đời sống và công việc hằng ngày, gần tình huống OPIc: xin lỗi, giải thích, thương lượng, khuyên nhủ, mời rủ, kể trải nghiệm.
+**Nguồn cụm từ:** file lịch học của Koe, cột H, chỉ các dòng có status Done: 8 topic, 66 cụm. Thêm 2 khung câu dùng được cho mọi topic. Toàn bộ nằm trong `src/data/topics.js`.
 
-| Cấp | Cụm | Hoàn cảnh, thái độ | Câu mẫu |
+| Màn | Topic | Cụm dùng trong chuyện | Câu hỏi về đời thật |
 |---|---|---|---|
-| Dễ | to be honest | Mít, chân thành, nhận lỗi | To be honest, I feel terrible about it. |
-| | | Tèo, đùa, thú nhận là thủ phạm | To be honest, I was the one singing. |
-| Dễ | no wonder | Tèo, chân thành, thông cảm | You haven't slept in three days? No wonder you're upset. |
-| | | Na, đùa, vừa ăn thử bánh | This cake is amazing! No wonder everyone loves this place. |
-| Dễ | count on me | Mít, tự tin, hứa năm sau | You can count on me. I won't forget next year! |
-| | | Na, chân thành, lúc Na muốn bỏ cuộc | Whatever happens, you can count on me. |
-| Vừa | slipped my mind | Mít, năn nỉ, quên sinh nhật | I'm so sorry! Your birthday completely slipped my mind. |
-| | | Na, chân thành, quên gọi lại | Sorry, I meant to call you last night, but it slipped my mind. |
-| Vừa | make it up to you | Mít, năn nỉ, mời ăn tối | Let me make it up to you. Dinner's on me tonight! |
-| | | Tèo, tự tin, đền ba đêm mất ngủ | I'll make it up to you with the best coffee in Hanoi. |
-| Vừa | work something out | Tèo, tự tin, thương lượng giờ hát | I'm sure we can work something out. No singing after nine, okay? |
-| | | Na, chân thành, chuyện tiền nhà | Talk to your landlord first. Maybe you can work something out. |
-| Vừa | give it a try | Na, năn nỉ, bán bánh cách mới | Come on, just give it a try! What have you got to lose? |
-| | | Cảnh kết, đùa, mời ăn mắm tôm | I know it smells strong, but give it a try! |
-| Khó | the thing is | Tèo, chân thành, giải thích | The thing is, singing helps me relax after work. |
-| | | Na, tự tin, chỉ ra vấn đề | The thing is, nobody knows how good your cakes are. |
-| Khó | look on the bright side | Na, chân thành, động viên | Look on the bright side. You still have your recipes, and you still have us. |
-| | | Cảnh kết, đùa, trời đổ mưa | Look on the bright side. At least the dishes are washing themselves! |
-| Khó | what if we | Na, tự tin, đưa ý tưởng | What if we sold your cakes online? |
-| | | Cảnh kết, chân thành, giữ tình bạn | What if we had dinner together every Saturday? |
+| 1. Mít | Self-introduction, Movie | to be honest, really into, used to, good at, hidden talent, huge fan of, cheer me up, great storyline, cry my eyes out | Điều mọi người sẽ bất ngờ về bạn; phim bạn xem đi xem lại; làm gì sau một ngày tệ |
+| 2. Tèo | House, Park và Neighborhood | need a break, unwind after work, clear my head, favorite spot, cozy and quiet, take a stroll, fresh air, recharge my batteries, away from the noise, feel at home | Góc yêu thích ở nhà; nơi bạn tới khi cần nghỉ; điều thích nhất ở khu mình sống |
+| 3. Na | Food, Shopping | eat out, catch up with, the smell of, second helping, best part of my weekend, life easier, save a lot of time, worth every penny, on sale, buy online, order takeout, hesitated, regret | Cuối tuần nấu ở nhà hay đi ăn; món đồ giúp cuộc sống tốt hơn; điều thích nhất ở cuối tuần |
+| 4. Bữa tối ở sân giếng | Domestic Travel, Technology | make the best of it, didn't go as planned, can't live without, digital detox, stay in touch, kill time, stuck in traffic, laugh about it now, gather around the table, turn out to be | Chuyến đi không như dự định; một ngày không điện thoại |
 
-Koe sẽ thu 30 câu: 20 câu trên và 10 câu đọc lại bằng thái độ khác. Tạo danh sách thu âm ghi rõ câu, thái độ, cách đọc, tên tệp. Không chờ Koe: dùng giọng đọc miễn phí có giấy phép phù hợp và ghi nhãn "tạm". Lời nhân vật tối đa 15 từ mỗi câu; phụ đề tiếng Anh luôn hiện, chạm để xem tiếng Việt. Toàn bộ câu nằm trong tệp dữ liệu riêng.
+**Hai khung câu quay lại ở cả bốn màn:**
+- What I like the most about … is …
+- (So for me,) … is a perfect way to …
+
+Các cụm còn lại của mỗi topic hiện ở phần câu hỏi về đời thật, người chơi mượn cụm nào cũng được.
+
+**Khoảng cách khi luyện:** hai khung câu trải đều bốn màn; "to be honest" gặp lại ở màn 1 và 2. Mỗi topic có câu mẫu trong chuyện trước, rồi tới câu của riêng người chơi ở cuối màn.
+
+**Thêm topic mới:** khi một dòng trong file chuyển sang Done, chép thêm một khối vào `topics.js`, rồi gắn mã topic vào một câu hỏi về đời thật trong `content.js`.
 
 ## 5. Hình ảnh, âm thanh, nhân vật, giao diện
 
