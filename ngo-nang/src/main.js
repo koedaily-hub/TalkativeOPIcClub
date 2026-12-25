@@ -1,7 +1,7 @@
 import './ui/style.css';
 import { fonts } from './ui/fonts.js'; import { ART, I } from './ui/art.js';
-import { ACTS, PHRASES, ATT, NAMES, COMMON, ALT } from './data/content.js';
-import { best, reply } from './game/matcher.js'; import { ear, listen, record, inApp } from './game/ear.js';
+import { ACTS, PHRASES, ATT, NAMES, COMMON, ALT, DRIFT } from './data/content.js';
+import { best, reply, tip, norm } from './game/matcher.js'; import { ear, listen, record, inApp } from './game/ear.js';
 import * as au from './game/audio.js'; import { S, save, wipe, credit, lvl } from './game/save.js';
 import { Stage } from './three/stage.js';
 
@@ -17,7 +17,7 @@ const safe = p => p.catch(e => { if (!(e instanceof Stop)) { console.error(e); t
 /* ---------- giao diện nền ---------- */
 el(`<div id="top"><div><button class="ic" data-a="map" aria-label="Bản đồ ngõ">${I.map}</button></div><div><button class="ic" data-a="book" aria-label="Sổ tay ngõ">${I.book}</button><button class="ic" data-a="set" aria-label="Cài đặt">${I.gear}</button></div></div>`);
 const subE = el('<button id="sub" class="off" aria-live="polite"></button>'), pan = el('<div id="pan" class="off"></div>'), toastE = el('<div id="toast" aria-live="polite"></div>');
-const layout = () => { const land = innerWidth >= 900 && innerWidth / innerHeight >= 1.2, on = !pan.classList.contains('off'), h = on && !land ? pan.offsetHeight : 0; document.documentElement.style.setProperty('--ph', h + 'px'); if (!st) return; st.offXTo = land && (on || !subE.classList.contains('off')) ? 228 : 0; const sh = subE.classList.contains('off') ? 0 : subE.offsetHeight + (land ? 44 : 30); st.free = innerHeight - h - sh; };
+const layout = () => { const land = innerWidth >= 900 && innerWidth / innerHeight >= 1.2, on = !pan.classList.contains('off'), h = on && !land ? pan.offsetHeight : 0; document.documentElement.style.setProperty('--ph', h + 'px'); if (!st) return; st.offXTo = land && (on || !subE.classList.contains('off')) ? (innerWidth >= 1600 ? 285 : 228) : 0; const sh = subE.classList.contains('off') ? 0 : subE.getBoundingClientRect().height + (land ? 44 : 30); st.free = innerHeight - h - sh; };
 const clampN = (x, a, b) => Math.min(b, Math.max(a, x)); new ResizeObserver(layout).observe(pan); addEventListener('resize', () => setTimeout(layout, 60));
 function toast(h, c = '') { const t = el(`<div class="${c}">${h}</div>`, toastE); setTimeout(() => t.remove(), c === 't' ? 6500 : 2600); }
 const hidePan = () => { pan.classList.add('off'); layout(); }, showPan = h => { pan.innerHTML = h; pan.classList.remove('off'); layout(); };
@@ -73,9 +73,10 @@ const ALLS = ACTS.flatMap(a => a.turns.flatMap(t => t.cards.map(c => c.en)));
 let bad2 = 0, silents = 0; const said = [];
 
 function turnUI(T, o) { // vẽ bảng chọn
+  if (!o.a && T.att) o.a = T.att.includes(S.att) ? S.att : T.att[0];
   const solo = T.cards.length === 1; const cards = `<div class="cards">${T.cards.map(c => card(c.p, { on: c.p === o.p, solo })).join('')}</div>`, att = T.att ? `<div class="att" role="group" aria-label="Chọn thái độ">${T.att.map(a => `<button data-t="${a}" aria-pressed="${a === o.a}">${I[a]}${ATT[a].vi}</button>`).join('')}</div>` : '';
-  const ready = o.p || ear.mode !== 'rec'; if (!o.a && T.att) o.a = T.att.includes(S.att) ? S.att : T.att[0];
-  const maxed = (o.hv || 0) >= 3; showPan(`<div class="ask">${T.own ? I.star : I.aim}<span>${T.ask}</span></div>${o.note || ''}<div id="live" class="note" hidden></div><div id="hint"></div><div class="${T.att ? 'duo' : ''}">${att}${cards}</div>${micRow(`<button class="hb" id="hb">${I.bulb}${maxed && !T.own ? 'Nghe mẫu' : 'Gợi ý'}</button>${o.self ? `<button class="hb" id="selfb" style="margin-top:5px;font-size:13px">${I.micoff}Máy nghe nhầm</button>` : ''}`, ready ? (ear.mode === 'rec' ? 'Chạm để ghi âm' : o.p ? 'Chạm rồi nói' : 'Chạm rồi nói, dùng một trong các cụm trên') : 'Chọn một lá bài')}`);
+  const ready = o.p || ear.mode !== 'rec';
+  const maxed = (o.hv || 0) >= 3; showPan(`<div class="ask">${T.own ? I.star : I.aim}<span>${T.ask}</span></div>${o.note || ''}<div id="live" class="note" hidden></div><div id="hint"></div><div class="${T.att ? 'duo' : ''}">${att}${cards}</div>${micRow(`<button class="hb" id="hb">${I.bulb}${maxed && !T.own ? 'Nghe mẫu' : 'Gợi ý'}</button>${o.self ? `<button class="hb" id="selfb" style="margin-top:5px;font-size:13px">${I.micoff}Máy nghe nhầm</button>` : ''}`, ready ? (ear.mode === 'rec' ? 'Chạm để ghi âm' : o.p ? 'Chạm rồi nói' : 'Chạm rồi nói với một cụm ở trên') : 'Chọn một lá bài')}`);
   $('#mic').disabled = !ready;
 }
 // Chờ người chơi chọn và nói. Trả {j, att, p, self}
@@ -98,7 +99,7 @@ async function take(T, r, o) {
 }
 let cancelTurn = null; const OPEN = ['Last month,', 'One time at work,', 'My best friend', 'When I was a student,', 'These days,'];
 const LV = { 1:'cấp 1: đã dùng được', 2:'cấp 2: dùng ở hai câu chuyện', 3:'cấp 3: có câu của riêng bạn' };
-const win = (text, p, up) => { if (up) au.sfx('card'); if (text || up) toast(`${text ? `<span>“${esc(text)}”</span>` : ''}${up ? `<em>${I.star}${PHRASES[p].en}, ${LV[up]}</em>` : ''}`, 'w'); };
+const win = (text, p, up) => { toastE.querySelectorAll('.t').forEach(t => t.remove()); if (up) au.sfx('card'); if (text || up) toast(`${text ? `<span>“${esc(text)}”</span>` : ''}${up ? `<em>${I.star}${PHRASES[p].en}, ${LV[up]}</em>` : ''}`, 'w'); };
 async function selfCheck(x, c, T, o, r) { // ghi âm: nghe mình, nghe mẫu, tự xác nhận
   showPan(`<div class="ask">${I.ear}<span>Nghe lại rồi tự xác nhận nhé</span></div><div class="note">Bạn có dùng cụm <b lang="en">${PHRASES[c.p].en}</b> trong một câu trọn vẹn không?</div><div class="row" style="margin-bottom:11px"><button class="b s" data-v="me">${I.ear.replace('<svg','<svg width="22"')}Giọng mình</button>${T.own ? '' : `<button class="b s" data-v="mau">${I.ear.replace('<svg','<svg width="22"')}Câu mẫu</button>`}</div><div class="row"><button class="b" data-v="no">Nói lại</button><button class="b p" data-v="ok" disabled style="opacity:.45">Mình đã dùng</button></div>`);
   au.playBlob(x.url).then(() => { const b = $('[data-v=ok]'); if (b) { b.disabled = false; b.style.opacity = 1; } });
@@ -112,16 +113,17 @@ async function playTurn(A, T, i, r) {
   for (;;) {
     const x = await take(T, r, o), j = x.j; tries++; const heard = j.text ? `<span class="h">Mình nghe được là: “${esc(j.text)}”</span>` : '';
     o.self = tries >= 2 && ear.canRec();
-    if (j.r === 'near' && !j.p && ++o.n >= 2) { // đúng ý hai lần mà chưa dùng cụm: chuyện vẫn đi tiếp, lá bài chưa lên cấp
+    if (j.r === 'hit' && j.drift && !o.drift && T.cards.length > 1) { o.drift = 1; au.sfx('near'); hidePan(); const D = DRIFT[who]; await speak(who, D[i % D.length], r, { keep: true }); const c = T.cards.find(c => c.p === j.p) || T.cards[0]; o.note = `<div class="note ok">${heard}Dùng cụm đúng rồi! Giờ nối vào chuyện này nhé: ${esc(c.idea)}</div>`; o.hint = Math.max(o.hint, 2); continue; }
+    if (j.r === 'near' && !j.p && !j.short && (++o.n >= 2 || j.told)) { // đúng ý hai lần mà chưa dùng cụm: chuyện vẫn đi tiếp, lá bài chưa lên cấp
       hidePan(); S.step = i + 1; save(); au.sfx('hit'); w.set(goal); if (A.finale) for (const k in st.w) if (st.people[k].root.visible) st.w[k].set(goal); st.people[who].hop(.6); await speak(who, reply(T, j.text, x.att), r, { cam: T.big ? 'near' : 'talk' }); toast(j.tip ? `Mẹo nhỏ: ${j.tip}` : `Lần sau thử cụm <b lang="en">${PHRASES[o.p || T.cards[0].p].en}</b> xem, nghe tự nhiên hơn đấy.`, 't'); return; }
     if (j.r === 'hit') { const c = S.cards[j.p], h = c ? S.hintOld : S.hintNew; h[0]++; if (x.h) h[1]++; A.easy = false; bad2 = x.h >= 2 ? bad2 + 1 : 0; if (bad2 >= 2) { A.easy = true; bad2 = 0; }
       said.push({ text: j.text, p: j.p, a: x.att }); S.said = said.slice(-12); S.step = i + 1; hidePan(); const up = credit(j.p, A.id, { self: x.self }); au.sfx(T.big ? 'big' : 'hit'); w.set(goal); if (A.finale) for (const k in st.w) if (st.people[k].root.visible) st.w[k].set(goal); st.people[who].hop(.8);
       if (T.big) { el('<div class="flash"></div>').addEventListener('animationend', e => e.target.remove()); st.slowTo = S.reduce ? 1 : .32; st.go(st.frame(who, 'face'), 1.5); setTimeout(() => st.slowTo = 1, 1700); }
       win(j.text, j.p, up); const rep = reply(T, j.text, x.att);
       await speak(who, rep, r, { cam: T.big ? 'face' : 'talk' }); if (j.tip) toast(`Mẹo nhỏ: ${j.tip}`, 't'); return; }
-    if (j.r === 'near') { au.sfx('near'); w.set(Math.min(goal - .02, base + .07)); hidePan(); await speak(who, T.near, r, { keep: true }); const k = o.p ? PHRASES[o.p].en : PHRASES[T.cards[0].p].en; o.note = `<div class="note ok">${heard}${j.p ? 'Gần rồi! Nói rõ hơn ý này nhé: ' + esc(T.cards.find(c => c.p === j.p)?.idea || T.cards[0].idea) : `Ý đúng rồi! Thử nói lại với cụm <b lang="en">${k}</b> nhé.`}</div>`; o.hint = Math.max(o.hint, 2); }
+    if (j.r === 'near') { au.sfx('near'); w.set(Math.min(goal - .02, base + .07)); hidePan(); await speak(who, T.near, r, { keep: true }); const k = o.p ? PHRASES[o.p].en : PHRASES[T.cards[0].p].en; o.note = `<div class="note ok">${heard}${j.p ? 'Gần rồi! Nói rõ hơn ý này nhé: ' + esc(T.cards.find(c => c.p === j.p)?.idea || T.cards[0].idea) : `Nghe được đấy! Thử một lần với cụm <b lang="en">${k}</b> nhé, hoặc cứ kể tiếp theo cách của bạn.`}</div>`; o.hint = Math.max(o.hint, 2); }
     else if (j.r === 'only') { au.sfx('near'); w.set(base + .04); o.note = `<div class="note ok">${heard}Có cụm rồi! Thêm một ý nữa để thành câu trọn vẹn nhé.</div>`; o.hint = 2; }
-    else if (j.r === 'off') { react.off(); w.set(Math.max(0, base - .03)); hidePan(); const P = st.people[who]; if (T.prop && P.shades) P.shades.visible = true; P.hop(1); const contra = j.why === 'contra' && T.no; if (contra && P.shades) P.shades.visible = false; await speak(who, contra ? T.no : T.off, r, { cam:'near', keep: true }); await wait(500); alive(r); if (P.shades) P.shades.visible = false; P.mood(T.s.f); st.go(st.frame(who, 'mid'), 2);
+    else if (j.r === 'off') { react.off(); w.set(Math.max(0, base - .03)); hidePan(); const P = st.people[who]; if (T.prop && P.shades && !o.offs) P.shades.visible = true; P.hop(1); const contra = j.why === 'contra' && T.no, again = !contra && o.offs; o.offs = 1; if (contra && P.shades) P.shades.visible = false; await speak(who, contra ? T.no : again ? DRIFT[who][i % 2] : T.off, r, { cam:'near', keep: true }); await wait(500); alive(r); if (P.shades) P.shades.visible = false; P.mood(T.s.f); st.go(st.frame(who, 'mid'), 2);
       o.note = `<div class="note warn">${heard}${contra ? 'Câu này hơi ngược ý rồi. Nói cách khác nhé.' : `Ối, ${NAMES[who][0]} hiểu nhầm mất rồi! Gỡ lại nào.`}</div>`; o.hint = Math.max(o.hint, 1); }
     else { au.sfx('near'); hidePan(); await speak(who, COMMON.unclear, r, { keep: true }); o.note = `<div class="note warn">${heard}Nói lại một câu dài hơn chút nhé.</div>`; }
   }
@@ -129,18 +131,19 @@ async function playTurn(A, T, i, r) {
 
 /* ---------- Góc của mình ---------- */
 async function playOwn(A, O, i, r) {
-  const T = { own: true, ask: O.s.vi, idea: O.idea, cards: O.cards.map(p => ({ p, idea: O.idea })), k: [] }, o = { p: O.cards.length === 1 ? O.cards[0] : null, hint: 1 }; let tries = 0;
+  const T = { own: true, ask: O.s.vi, idea: O.idea, cards: O.cards.map(p => ({ p, idea: O.idea })), k: [] }, o = { p: O.cards.length === 1 ? O.cards[0] : null, hint: 1, n: 0 }; let tries = 0;
   if (i === 0) await title('Góc của mình', 'Trả lời bằng chuyện thật của bạn. Không có câu mẫu đâu nhé!', r, 2100);
   await speak(A.who, O.s, r, { keep: true }); st.go(st.frame(A.who, 'mid'), 1.6);
   for (;;) { const x = await take(T, r, o), j = x.j; tries++; const heard = j.text ? `<span class="h">Mình nghe được là: “${esc(j.text)}”</span>` : ''; o.self = tries >= 2 && ear.canRec();
     if (j.r === 'hit') { hidePan(); const up = credit(j.p, A.id, { own: true, self: x.self }); S.own.push({ t: j.text || '(câu ghi âm, tự đánh giá)', p: j.p, a: A.id, self: x.self }); if (S.own.length > 60) S.own.shift(); save(); said.push({ text: j.text, p: j.p, a: 'sincere' }); S.said = said.slice(-12); S.step = A.turns.length + i + 1; save(); au.sfx('hit'); st.people[A.who].hop(.8); win(j.text || 'Đã ghi một câu của riêng bạn', j.p, up); await speak(A.who, reply(O, j.text), r); if (j.tip) toast(`Mẹo nhỏ: ${j.tip}`, 't'); return; }
+    if (j.r === 'near' && !j.short && ++o.n >= 2) { hidePan(); S.step = A.turns.length + i + 1; save(); au.sfx('hit'); st.people[A.who].hop(.6); await speak(A.who, reply(O, j.text), r); toast(j.tip ? `Mẹo nhỏ: ${j.tip}` : 'Chuyện hay đấy! Câu có cụm từ thì mới được ghi vào sổ tay nhé.', 't'); return; }
     if (j.r === 'off') { react.off(); st.people[A.who].mood('surprise'); } else au.sfx('near'); const k = o.p ? PHRASES[o.p].en : '';
-    o.note = `<div class="note ${j.r === 'near' || j.r === 'only' ? 'ok' : 'warn'}">${heard}${{ near:`Hay đấy! Kể lại, lần này dùng cụm <b lang="en">${k}</b> nhé.`, only:'Có cụm rồi! Kể thêm vài chữ nữa nào.', copy:'Câu này giống câu mẫu. Thử kể chuyện của chính bạn xem!', off:'Câu này nghe hơi ngược ý. Thử nói cách khác nhé.' }[j.r] || 'Nói dài hơn một chút nhé.'}</div>`; }
+    o.note = `<div class="note ${j.r === 'near' || j.r === 'only' ? 'ok' : 'warn'}">${heard}${{ near:`Hay đấy! Thử kể lại với cụm <b lang="en">${k || O.cards.map(p => PHRASES[p].en).join('</b> hoặc <b lang="en">')}</b>, hoặc cứ kể tiếp.`, only:'Có cụm rồi! Kể thêm vài chữ nữa nào.', copy:'Câu này giống câu mẫu. Thử kể chuyện của chính bạn xem!', off:'Câu này nghe hơi ngược ý. Thử nói cách khác nhé.' }[j.r] || 'Nói dài hơn một chút nhé.'}</div>`; }
 }
 
 /* ---------- Góc nghe lại ---------- */
 async function echo(A, r) {
-  const L = said.filter(s => s.text).slice(-12).reverse().filter((s, i, a) => a.findIndex(q => q.p === s.p) === i).slice(0, 3); if (!L.length) said.slice(-2).forEach(s => L.push({ ...s, text: sampleFor(s.p, s.a).en })); if (!L.length || !ear.canRec()) return;
+  const L = said.filter(s => s.text && !tip(norm(s.text))).slice(-12).reverse().filter((s, i, a) => a.findIndex(q => q.p === s.p) === i).slice(0, 3); if (!L.length) said.slice(-2).forEach(s => L.push({ ...s, text: sampleFor(s.p, s.a).en })); if (!L.length || !ear.canRec()) return;
   await title('Góc nghe lại', 'Nói lại một câu bạn thích, lần này thêm cảm xúc.', r, 2100); hideSub(); st.go(st.frame(A.who, 'mid'), 2); st.people[A.who].mood('smile');
   showPan(`<div class="ask">${I.star}<span>Chọn câu bạn muốn nghe lại</span></div>${L.map((s, i) => `<button class="pick" data-i="${i}"><b lang="en">“${esc(s.text)}”</b><span>${ATT[s.a]?.vi || 'Chân thành'}, ${PHRASES[s.p].en}</span></button>`).join('')}<div style="text-align:center"><button class="lk" data-i="-1">Để lần khác</button></div>`);
   const pick = q => new Promise(res => { cancelTurn = () => res(null); pan.onclick = e => { const b = e.target.closest(q); if (b && !b.disabled) res(b); }; }); let b = await pick('[data-i]'); alive(r); if (!b || b.dataset.i === '-1') return hidePan(); const s = L[+b.dataset.i], a = ATT[s.a] ? s.a : 'sincere', m = sampleFor(s.p, a), at = ATT[m.a].vi.toLowerCase(); let note = '', mine = true;

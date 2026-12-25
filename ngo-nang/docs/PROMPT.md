@@ -32,7 +32,7 @@ Game tự đếm và hiện trong "Sổ tay ngõ", tách riêng lượt máy nh�
 
 ## 3. Lối chơi
 
-**Vòng chơi:** nhân vật nói → chọn thái độ (Năn nỉ, Chân thành, Tự tin, Đùa) → chọn lá cụm từ (2–3 lá, ít nhất 2 lá dùng được; riêng lượt đầu tiên chỉ 1 lá) → chạm micro và nói câu của mình → nhân vật phản ứng bằng nét mặt, động tác, thời tiết, lời đáp. Thái độ đã chọn làm đổi lời đáp.
+**Vòng chơi:** nhân vật nói → chọn thái độ (Năn nỉ, Chân thành, Tự tin, Đùa) → chọn lá cụm từ (2–3 lá, ít nhất 2 lá dùng được; riêng lượt đầu tiên chỉ 1 lá) → chạm micro và nói câu của mình → nhân vật phản ứng bằng nét mặt, động tác, thời tiết, lời đáp. Thái độ đã chọn làm đổi lời đáp. Thái độ có sẵn một lựa chọn, lá bài không bắt buộc chọn trước: bấm micro là nói được ngay. Nhân vật chỉ nhắc tới điều người chơi thật sự đã nói.
 
 **Phút đầu tiên (Mít):** máy quay lướt qua ngõ nắng rồi dừng ở Mít dưới mây mưa, tên NGÕ NẮNG hiện ra như biển hiệu vẽ tay, tối đa 6 giây, chạm để bỏ qua. Mít: "Oh. Look who finally remembered me." Người chơi chọn thái độ, có sẵn khung câu "I'm so sorry! Your birthday ___". Trước khi trình duyệt xin quyền micro, giải thích vì sao cần và giọng nói được xử lý ở đâu. Không đăng ký, không hướng dẫn dài.
 
@@ -48,7 +48,7 @@ Game tự đếm và hiện trong "Sổ tay ngõ", tách riêng lượt máy nh�
 
 **Cách hiểu câu nói** (luật soạn sẵn, không dùng AI trả tiền):
 - *Trúng:* có cụm từ, thêm ý phù hợp hoặc ít nhất 3 từ khác. Mây tan, chuyện đi tiếp.
-- *Gần:* đúng ý nhưng thiếu cụm từ, hoặc có cụm mà chưa thành câu. Mây tan một chút, gợi để thêm phần còn thiếu.
+- *Gần:* đúng ý nhưng thiếu cụm từ, có cụm mà chưa thành câu, hoặc có cụm mà chưa ăn nhập câu chuyện. Mây tan một chút, gợi phần còn thiếu một lần. Lần thứ hai vẫn đúng ý mà thiếu cụm thì chuyện đi tiếp, lá bài chưa lên cấp. Lời xin lỗi, hỏi thăm, động viên luôn được coi là đúng ý.
 - *Lệch:* trái ý hoặc không liên quan. Rẽ sang hiểu nhầm hài, rồi luôn cho gỡ lại.
 - *Im lặng:* hiện gợi ý, không phạt.
 - *Không nghe rõ:* "Sorry, a motorbike just went by. Say that again?"

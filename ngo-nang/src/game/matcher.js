@@ -33,13 +33,15 @@ function negated(m) {
 }
 const CONTRA = /\b(i )?(don t|do not|didn t|doesn t) (really )?care\b|\bhate (you|your|this|it)\b|\bshut up\b|\bgo away\b|\bnot sorry\b|\byour fault\b|\bleave me alone\b|\b(you are|you re|your) (stupid|ugly|boring|annoying)\b|\bget lost\b|\bi will forget again\b|\bi won t (come|help|stop|be there)\b|\b(please|just) (move out|leave|close)\b|\bgive up\b/;
 
+// Lời hỏi thăm, xin lỗi, động viên: luôn được coi là đang dỗ dành
+const SOCIAL = /\b(sorry|forgive|please|happened|worry|sad|okay|all right|help you|with you|for you|best|love you|like you|proud|believe|together|let s|friend|understand|thank|keep going|try again|cry|hug|wonderful|great)\b/;
 function hasIdea(T, k) { const s = ' ' + T.join(' ') + ' '; return (k || []).some(w => s.includes(' ' + norm(w) + ' ')); }
 
 // kq: hit | near | only | off | unclear | copy
 export function judge(text, { cards, k = [], own = false, samples = [], bad = null, need = null }) {
   const T = toks(text), content = T.filter(w => !FILL.has(w)), s = T.join(' ');
   if (!content.length) return { r: 'silent' };
-  const contra = !own && (CONTRA.test(s) || !!bad?.test(s));
+  const sx = s.replace(/\b(not|never|don t|won t|can t|cannot) (\w+ )?give up\b/g, 'keep going'), contra = !own && (CONTRA.test(sx) || !!bad?.test(sx));
   const order = [...cards, ...Object.keys(PHRASES).filter(p => !cards.includes(p))];
   let m = null, id = null;
   for (const p of order) { const f = findPhrase(text, p); if (f) { m = f; id = p; break; } }
@@ -50,15 +52,17 @@ export function judge(text, { cards, k = [], own = false, samples = [], bad = nu
       const me = new Set(content);
       const same = samples.some(x => { const S = new Set(toks(x).filter(w => !FILL.has(w))); let n = 0; S.forEach(w => me.has(w) && n++); return n / Math.max(S.size, me.size) > 0.75; });
       if (same) return { r: 'copy', p: id };
+      if (!cards.includes(id)) return { r: 'near', tip: tip(s) };
       return extra.length >= 3 ? { r: 'hit', p: id, tip: tip(s) } : { r: 'only', p: id };
     }
     if (need && !need.test(extra.join(' '))) return { r: 'near', p: id };
-    if (extra.length >= 3 || (extra.length && hasIdea(extra, k))) return { r: 'hit', p: id, tip: tip(s) };
+    if (extra.length >= 3 || (extra.length && hasIdea(extra, k))) return { r: 'hit', p: id, tip: tip(s), drift: k.length > 0 && !hasIdea(extra, k) };
     return { r: 'only', p: id, tip: tip(s) };
   }
   if (contra) return { r: 'off', why: 'contra' };
   if (own) return content.length >= 3 ? { r: 'near', tip: tip(s) } : { r: 'unclear' };
-  if (hasIdea(T, k)) return { r: 'near', tip: tip(s) };
+  if (content.length >= 3 && (hasIdea(T, k) || SOCIAL.test(s) || need?.test(s))) return { r: 'near', tip: tip(s), told: !!need?.test(s) && !/\b(not|didn t|wasn t)\b/.test(s) };
+  if (content.length <= 2 && (hasIdea(T, k) || SOCIAL.test(s))) return content.some(w => w.length > 3 && w !== 'never') ? { r: 'near', short: true } : { r: 'unclear' };
   return content.length >= 2 ? { r: 'off', why: 'topic' } : { r: 'unclear' };
 }
 export function tip(s) { for (const [re, t] of TIPS) if (re.test(s)) return t; return null; }
